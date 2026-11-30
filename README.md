@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HR Pivot Works — website
 
-## Getting Started
+Redesign of [hrpivotworks.com](https://hrpivotworks.com) as a standalone Next.js site.
+Copy comes from the live site (captured 30 November 2026). Colours, type and logo use follow the
+Logo Review & Usage Guide and the Social Media Kit.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build, all pages prerendered
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, GSAP.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/                        one folder per page
+    page.tsx                  home
+    about/  services/  services/[slug]/  how-i-work/  who-i-work-with/
+    partners-and-advisors/  testimonials/  insights/  insights/[slug]/  contact/
+    privacy-policy/  terms-and-conditions/  disclaimer/  cookies/
+    layout.tsx  globals.css  not-found.tsx
+    sitemap.ts  robots.ts  manifest.ts
+    favicon.ico  icon.png  apple-icon.png  opengraph-image.png  twitter-image.png
+  components/
+    iso/                      isometric illustration kit (iso.tsx) and spot scenes (Spot.tsx)
+    sections/                 hero figure, shared sections, FAQ, forms
+    site/                     header, footer, logo, scroll motion, small UI pieces
+  content/                    all copy as data: site.ts, services.ts, posts.json, legal.json
+  lib/seo.ts                  metadata helper and JSON-LD builders
+public/
+  brand/                      logo set (see below)
+  people/                     portraits
+  images/                     still-life photography (generated with fal.ai FLUX 1.1 Pro)
+  images/covers/              one cover photograph per article, named by slug
+```
 
-## Learn More
+To edit copy, change `src/content/*`. Pages read from there.
 
-To learn more about Next.js, take a look at the following resources:
+## Logo files (`public/brand`)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| File | Use |
+|---|---|
+| `logo-primary-color.png` | Stacked lockup with descriptor. Light backgrounds, large first-touch placements. |
+| `logo-primary-white.png` / `-black.png` | Same lockup, solid white for dark fields, solid black for one-ink print. |
+| `logo-compact-color.png` | Symbol + name. Header, email signature, slide footers. |
+| `logo-compact-white.png` / `-black.png` | Compact, reversed and one-ink. |
+| `symbol-color.png` / `-navy` / `-white` / `-black` | Standalone symbol. Avatars, tight spaces. |
+| `icon-192.png` `icon-512.png` `icon-maskable-512.png` | Web app manifest icons. |
+| `avatar-social.png` | Square avatar with padding for LinkedIn and X. |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Favicon (`src/app/favicon.ico`, 16/32/48) and `icon.png` use the simplified white symbol on navy.
+These are derived from the supplied PNG, as the logo guide notes. Replace with vector artwork when it exists.
 
-## Deploy on Vercel
+## Design system
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Colour**: navy `#01274E`, teal `#0396A8`, blue `#3E95CB`, pale cyan `#AAEBED`, violet `#9772CC`,
+  each with the guide's shade scale. Tokens live in the `@theme` block of `globals.css`.
+  Teal 600 is the only action colour. Text uses step 600 or darker.
+- **Type**: Schibsted Grotesk (medium, tight tracking) for headlines and quotes, Instrument Sans
+  for everything else. One phrase per headline is picked out in teal.
+- **Imagery**: still-life photography in the navy and teal grade carries most pages.
+  Isometric illustration is kept for three places only: the home hero, the six steps on
+  How I Work, and the 404 page. It comes from one kit (true 30° projection, one hairline
+  weight, one accent), placed through `pt()` so every figure shares angle and scale.
+- **Motion**: one orchestrated moment (the hero figure) and three quiet behaviours elsewhere:
+  fade-and-rise reveals, line drawing on illustrations, and a word-by-word statement.
+  All of it switches off under `prefers-reduced-motion`. The hero loop has a pause button.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## SEO
+
+- Per-page title, description, canonical, Open Graph and Twitter cards (`lib/seo.ts`)
+- JSON-LD: ProfessionalService, WebSite, Person, Service, FAQPage, HowTo, Blog, BlogPosting, BreadcrumbList
+- `sitemap.xml`, `robots.txt`, web manifest
+- Permanent redirects from every old WordPress URL (`next.config.ts`)
+- Every page is prerendered to static HTML
+
+## Before launch
+
+- **Forms**: set `NEXT_PUBLIC_FORM_ENDPOINT` to a form service or CRM webhook. Until then the contact
+  and newsletter forms open a pre-filled email to Prue.
+- **Legal copy**: the privacy policy is carried over as written. It names both "Inc." and "LLC" and a
+  different contact email. Have it reviewed.
+- **Service pages**: five of the seven services had one paragraph on the old site. Their pages are
+  built from that copy and would benefit from more detail from Prue.
+- **Analytics and cookie consent** are not installed.
