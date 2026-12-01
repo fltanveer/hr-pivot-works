@@ -57,7 +57,7 @@ export default function AboutPage() {
             alt="Prue Sinclair, founder of HR Pivot Works"
             width={1000}
             height={1000}
-            priority
+            loading="eager"
             sizes="(min-width: 1024px) 420px, 100vw"
             className="aspect-[4/5] w-full rounded-2xl object-cover"
           />

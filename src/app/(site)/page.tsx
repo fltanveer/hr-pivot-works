@@ -49,7 +49,7 @@ export default function HomePage() {
               {CTA.note}
             </p>
             <div className="mt-10 flex items-center gap-4 border-t border-line pt-6" data-reveal>
-              <Image src="/people/prue-sinclair.webp" alt="" width={56} height={56} priority className="h-14 w-14 rounded-full object-cover" />
+              <Image src="/people/prue-sinclair.webp" alt="" width={56} height={56} loading="eager" className="h-14 w-14 rounded-full object-cover" />
               <p className="text-navy-700">
                 <span className="font-semibold text-navy-900">Prue Sinclair, founder.</span> {HERO.proof}, across Boston, New York and London.
               </p>

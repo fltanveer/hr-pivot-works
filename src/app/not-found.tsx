@@ -1,10 +1,19 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { Footer } from "@/components/site/Footer";
+import { Header } from "@/components/site/Header";
 import { HeroSpot } from "@/components/iso/Spot";
 import { HeroWave } from "@/components/sections/HeroWave";
 import { ArrowLink } from "@/components/site/ui";
 
+// Root not-found sits outside the (site) group, so it brings the classic chrome itself.
 export default function NotFound() {
   return (
+    <div className="flex min-h-dvh flex-col">
+      <Suspense>
+        <Header />
+      </Suspense>
+      <main id="main" className="flex-1">
     <section className="relative overflow-hidden" style={{ background: "var(--gradient-mist-wash)" }}>
       <HeroWave />
       <div className="container-site relative z-10 grid items-center gap-10 py-20 lg:grid-cols-2 lg:py-28">
@@ -25,5 +34,8 @@ export default function NotFound() {
         <HeroSpot name="bridge" />
       </div>
     </section>
+      </main>
+      <Footer />
+    </div>
   );
 }

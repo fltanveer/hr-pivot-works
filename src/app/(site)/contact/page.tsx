@@ -40,7 +40,7 @@ export default function ContactPage() {
                 alt="Two navy armchairs angled toward each other beside a small table with two cups"
                 width={1024}
                 height={576}
-                priority
+                loading="eager"
                 sizes="(min-width: 1024px) 600px, 100vw"
                 className="aspect-[16/9] w-full object-cover"
               />

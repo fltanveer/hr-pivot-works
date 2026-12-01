@@ -1,10 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Schibsted_Grotesk } from "next/font/google";
-import { Suspense } from "react";
-import { BackToTop } from "@/components/site/BackToTop";
-import { Footer } from "@/components/site/Footer";
-import { Header } from "@/components/site/Header";
-import { ScrollMotion } from "@/components/site/ScrollMotion";
 import { JsonLd } from "@/components/site/ui";
 import { SITE } from "@/content/site";
 import { organizationLd, websiteLd } from "@/lib/seo";
@@ -65,24 +60,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT }} />
       </head>
-      <body className="flex min-h-dvh flex-col">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-navy-900 focus:px-4 focus:py-3 focus:text-white"
-        >
-          Skip to content
-        </a>
-        <Suspense>
-          <Header />
-        </Suspense>
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
-        <BackToTop />
-        <Suspense>
-          <ScrollMotion />
-        </Suspense>
+      <body>
+        {children}
         <JsonLd data={[organizationLd, websiteLd]} />
       </body>
     </html>

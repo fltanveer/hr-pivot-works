@@ -27,15 +27,18 @@ export function Logo({
 }) {
   const { w, h } = FILES[variant];
   const src = variant === "symbol" ? `/brand/symbol-${tone}.png` : `/brand/logo-${variant}-${tone === "navy" ? "color" : tone}.png`;
+  // Whole-pixel box on both axes. With width "auto" the browser renders a fractional width
+  // (e.g. 233.97px), which next/image reports as a modified size on every page load.
+  const width = Math.round((w / h) * height);
   return (
     <Image
       src={src}
       alt="HR Pivot Works"
-      width={Math.round((w / h) * height)}
+      width={width}
       height={height}
-      priority={priority}
+      loading={priority ? "eager" : undefined}
       className={className}
-      style={{ height, width: "auto" }}
+      style={{ height, width, maxWidth: "none" }}
     />
   );
 }

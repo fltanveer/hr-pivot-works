@@ -79,7 +79,7 @@ function Field({
   );
 }
 
-function useForm(kind: string, fields: string[]) {
+export function useForm(kind: string, fields: string[]) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");
 
@@ -108,7 +108,7 @@ function useForm(kind: string, fields: string[]) {
   return { errors, status, onSubmit };
 }
 
-function StatusLine({ status, dark }: { status: Status; dark?: boolean }) {
+export function StatusLine({ status, dark }: { status: Status; dark?: boolean }) {
   const text =
     status === "sent"
       ? "Thank you. Prue will reply personally."

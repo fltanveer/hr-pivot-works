@@ -259,7 +259,7 @@ export function CardWave() {
 export function PostCover({ slug, className = "", priority }: { slug: string; className?: string; priority?: boolean }) {
   return (
     <div className={`relative overflow-hidden bg-mist ${className}`}>
-      <Image src={coverFor(slug)} alt="" fill priority={priority} sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" />
+      <Image src={coverFor(slug)} alt="" fill loading={priority ? "eager" : undefined} sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" />
     </div>
   );
 }

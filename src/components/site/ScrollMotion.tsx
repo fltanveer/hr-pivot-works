@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { afterHydration } from "@/lib/after-hydration";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -30,16 +31,9 @@ declare global {
  */
 export function ScrollMotion() {
   const pathname = usePathname();
-  // Wait two frames so React has finished hydrating the page before GSAP writes inline styles.
+  // GSAP writes inline styles, so wait until React has finished hydrating the page.
   const [ready, setReady] = useState(false);
-  useEffect(() => {
-    let b = 0;
-    const a = requestAnimationFrame(() => (b = requestAnimationFrame(() => setReady(true))));
-    return () => {
-      cancelAnimationFrame(a);
-      cancelAnimationFrame(b);
-    };
-  }, []);
+  useEffect(() => afterHydration(() => setReady(true)), []);
 
   useEffect(() => {
     if (!ready) return;

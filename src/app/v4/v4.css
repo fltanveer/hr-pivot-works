@@ -1,0 +1,567 @@
+/* ------------------------------------------------------------------
+   HR Pivot Works v4: Apple-style product-page language, scoped to .v4
+   Brand mist and white canvases alternate with deep-navy gradient
+   cinematic sections. SF-like type (system first, Inter Tight / Inter
+   as stand-ins), one accent: the brand teal as the link colour.
+   Motion: calm power2/power3 fades, pinned zoom, scroll-lit text.
+------------------------------------------------------------------- */
+
+.v4 {
+  --bg: #fbfdfd;
+  --gray: #f0f7f7;
+  --gray-2: #dff3f4;
+  --ink: #01274e;
+  --ink-2: #556e8b;
+  --line: #d3e2e5;
+  --dark: #01274e;
+  --dark-2: #0a3a6b;
+  --on-dark: #f1f7ff;
+  --on-dark-2: #adc0d6;
+  --accent: #0c7988;
+  --accent-hover: #095d69;
+  --accent-dark: #7dccda;
+
+  --f-display: -apple-system, "SF Pro Display", var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
+  --f-text: -apple-system, "SF Pro Text", var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --r: 28px;
+
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-text);
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.022em;
+  min-height: 100dvh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+html:has(.v4) {
+  background: var(--bg, #fbfdfd);
+  scroll-behavior: auto;
+}
+
+.v4 h1,
+.v4 h2,
+.v4 h3,
+.v4 h4 {
+  color: inherit;
+  font-family: var(--f-display);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.v4 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.v4 ::selection {
+  background: #aaebed;
+  color: var(--ink);
+}
+
+.v4 :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Surfaces ---------- */
+.v4 .s-bg {
+  background: var(--bg);
+  color: var(--ink);
+}
+.v4 .s-gray {
+  background: var(--gray);
+  color: var(--ink);
+}
+.v4 .s-dark {
+  /* Brand "deep navy" gradient from the social media kit */
+  background: linear-gradient(135deg, #01274e 0%, #0a3a6b 55%, #006c7a 100%);
+  color: var(--on-dark);
+}
+.v4 .sub {
+  color: var(--ink-2);
+}
+.v4 .s-dark .sub {
+  color: var(--on-dark-2);
+}
+
+.v4 .wrap {
+  width: min(100% - 44px, 1024px);
+  margin-inline: auto;
+}
+.v4 .wrap-wide {
+  width: min(100% - 44px, 1260px);
+  margin-inline: auto;
+}
+.v4 .sec {
+  padding-block: clamp(88px, 11vw, 160px);
+}
+
+/* ---------- Type ---------- */
+.v4 .t-hero {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(48px, 8vw, 96px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+.v4 .t-1 {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(40px, 5.6vw, 80px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.v4 .t-2 {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.07;
+  letter-spacing: -0.028em;
+}
+.v4 .t-3 {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.v4 .t-eyebrow {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(17px, 1.6vw, 21px);
+  letter-spacing: -0.01em;
+}
+.v4 .t-lead {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(21px, 2.2vw, 28px);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+}
+.v4 .t-body-l {
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.52;
+  letter-spacing: -0.015em;
+}
+.v4 .t-small {
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+.v4 .acc {
+  color: var(--accent);
+}
+.v4 .s-dark .acc {
+  color: var(--accent-dark);
+}
+.v4 .num {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(48px, 6vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Links and buttons ---------- */
+.v4 .pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 22px;
+  border-radius: 980px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  transition: background 0.2s var(--ease);
+}
+.v4 .pill:hover {
+  background: var(--accent-hover);
+}
+.v4 .pill-sm {
+  min-height: 28px;
+  padding: 4px 12px;
+  font-size: 12px;
+}
+.v4 .pill-ghost {
+  background: transparent;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.v4 .pill-ghost:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.v4 .s-dark .pill-ghost {
+  color: var(--accent-dark);
+  box-shadow: inset 0 0 0 1px var(--accent-dark);
+}
+
+.v4 .more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--accent);
+  font-size: inherit;
+}
+.v4 .s-dark .more {
+  color: var(--accent-dark);
+}
+.v4 .more:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.v4 .more svg {
+  transition: transform 0.25s var(--ease);
+}
+.v4 .more:hover svg {
+  transform: translateX(2px);
+}
+
+/* ---------- Global nav: the only bar. Light frosted, v1 colour logo, always visible ---------- */
+.v4 .gnav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: 64px;
+  background: rgb(251 253 253 / 0.82);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgb(1 39 78 / 0.08);
+  color: var(--ink);
+}
+.v4 .gnav-inner {
+  width: min(100% - 44px, 1200px);
+  height: 100%;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+.v4 .gnav-links {
+  display: flex;
+  gap: clamp(16px, 2vw, 30px);
+  margin-left: auto;
+}
+.v4 .gnav-links a {
+  color: var(--ink-2);
+  padding-block: 8px;
+  transition: color 0.2s var(--ease);
+}
+.v4 .gnav-links a:hover,
+.v4 .gnav-links a[aria-current="page"] {
+  color: var(--accent);
+}
+.v4 .gnav-book {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff !important;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.2s var(--ease);
+}
+.v4 .gnav-book:hover {
+  background: var(--accent-hover);
+}
+.v4 .gnav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  margin-right: -12px;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.v4 .gnav-toggle span {
+  position: relative;
+  width: 18px;
+  height: 8px;
+}
+.v4 .gnav-toggle span::before,
+.v4 .gnav-toggle span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.3s var(--ease), top 0.3s var(--ease), bottom 0.3s var(--ease);
+}
+.v4 .gnav-toggle span::before {
+  top: 0;
+}
+.v4 .gnav-toggle span::after {
+  bottom: 0;
+}
+.v4 .gnav-toggle[aria-expanded="true"] span::before {
+  top: 3px;
+  transform: rotate(45deg);
+}
+.v4 .gnav-toggle[aria-expanded="true"] span::after {
+  bottom: 3px;
+  transform: rotate(-45deg);
+}
+.v4 .gnav-sheet {
+  position: fixed;
+  inset: 64px 0 0;
+  z-index: 59;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 24px 32px 48px;
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s var(--ease), visibility 0.3s;
+}
+.v4 .gnav-sheet[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+.v4 .gnav-sheet a.big {
+  display: block;
+  padding-block: 6px;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  transform: translateY(-8px);
+  opacity: 0;
+  transition: transform 0.4s var(--ease), opacity 0.4s var(--ease), color 0.2s;
+}
+.v4 .gnav-sheet a.big[aria-current="page"],
+.v4 .gnav-sheet a.big:hover {
+  color: var(--accent);
+}
+.v4 .gnav-sheet[data-open="true"] a.big {
+  transform: none;
+  opacity: 1;
+  transition-delay: calc(var(--i) * 30ms);
+}
+@media (max-width: 899px) {
+  .v4 .gnav-links,
+  .v4 .gnav-book {
+    display: none;
+  }
+  .v4 .gnav-toggle {
+    display: grid;
+  }
+}
+@media (min-width: 900px) {
+  .v4 .gnav-sheet {
+    display: none;
+  }
+}
+
+/* ---------- Tiles (bento) ---------- */
+.v4 .tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r);
+  background: var(--gray);
+  color: var(--ink);
+  isolation: isolate;
+}
+.v4 .tile-white {
+  background: #fff;
+}
+.v4 .tile-dark {
+  background: var(--dark);
+  color: var(--on-dark);
+}
+.v4 .tile-dark .sub {
+  color: var(--on-dark-2);
+}
+.v4 .tile-dark .more {
+  color: var(--accent-dark);
+}
+.v4 .tile img.cover {
+  transition: transform 0.9s var(--ease);
+}
+.v4 .tile:hover img.cover {
+  transform: scale(1.04);
+}
+
+.v4 .rounded-r {
+  border-radius: var(--r);
+}
+
+/* ---------- Carousel ---------- */
+.v4 .rail {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-inline: max(22px, calc((100vw - 1024px) / 2));
+  scroll-padding-inline: max(22px, calc((100vw - 1024px) / 2));
+  padding-bottom: 8px;
+}
+.v4 .rail::-webkit-scrollbar {
+  display: none;
+}
+.v4 .rail > * {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+}
+.v4 .rail-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--gray-2);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s var(--ease), opacity 0.2s;
+}
+.v4 .rail-btn:hover:not(:disabled) {
+  background: var(--gray-2);
+}
+.v4 .rail-btn:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+
+/* ---------- Scroll-lit text (scrollytelling) ---------- */
+.v4 [data-lit] {
+  transition: none;
+}
+
+/* ---------- FAQ ---------- */
+.v4 details.q {
+  border-top: 1px solid var(--line);
+}
+.v4 details.q:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.v4 details.q summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-block: 24px;
+  font-family: var(--f-display);
+  font-size: clamp(19px, 1.7vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.v4 details.q summary::-webkit-details-marker {
+  display: none;
+}
+.v4 details.q summary svg {
+  flex: 0 0 auto;
+  transition: transform 0.35s var(--ease);
+}
+.v4 details.q[open] summary svg {
+  transform: rotate(45deg);
+}
+
+/* ---------- Article ---------- */
+.v4 .article {
+  font-size: clamp(18px, 1.35vw, 19px);
+  line-height: 1.58;
+  letter-spacing: -0.015em;
+}
+.v4 .article > * + * {
+  margin-top: 1.1em;
+}
+.v4 .article h2 {
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin-top: 1.8em;
+}
+.v4 .article h3 {
+  font-size: 1.2em;
+  margin-top: 1.5em;
+}
+.v4 .article ul {
+  list-style: disc;
+  padding-left: 1.2em;
+}
+.v4 .article li + li {
+  margin-top: 0.45em;
+}
+.v4 .article li::marker {
+  color: var(--accent);
+}
+.v4 .article blockquote {
+  font-family: var(--f-display);
+  font-size: 1.4em;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  padding-block: 0.4em;
+}
+.v4 .article a {
+  color: var(--accent);
+}
+.v4 .article a:hover {
+  text-decoration: underline;
+}
+.v4 .article strong {
+  font-weight: 600;
+}
+
+/* ---------- Form ---------- */
+.v4 .input {
+  width: 100%;
+  min-height: 56px;
+  padding: 16px 18px;
+  font: inherit;
+  font-size: 17px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.v4 .input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgb(12 121 136 / 0.18);
+}
+.v4 .input[aria-invalid="true"] {
+  border-color: #e30000;
+}
+
+/* ---------- Motion initial states (only with JS, removed by reduced motion) ---------- */
+.js .v4 [data-fade] {
+  opacity: 0;
+  transform: translateY(40px);
+}
+.js .v4 [data-hero] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .v4 [data-fade],
+  .js .v4 [data-hero] {
+    opacity: 1;
+    transform: none;
+  }
+  .v4 .rail {
+    scroll-behavior: auto;
+  }
+}
