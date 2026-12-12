@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Schibsted_Grotesk } from "next/font/google";
+import { BookingModal } from "@/components/site/BookingModal";
 import { JsonLd } from "@/components/site/ui";
 import { SITE } from "@/content/site";
 import { organizationLd, websiteLd } from "@/lib/seo";
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         {children}
+        <BookingModal />
         <JsonLd data={[organizationLd, websiteLd]} />
       </body>
     </html>

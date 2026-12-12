@@ -38,7 +38,7 @@ export function Header() {
               );
             })}
           </nav>
-          <a href={SITE.calendly} target="_blank" rel="noopener noreferrer" className="gnav-book">
+          <a href={SITE.calendly} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer" className="gnav-book">
             Book a conversation
           </a>
           <button
@@ -63,7 +63,7 @@ export function Header() {
           ))}
         </nav>
         <div className="mt-10 space-y-3 text-sm text-[var(--ink-2)]">
-          <a href={SITE.calendly} target="_blank" rel="noopener noreferrer" className="block font-medium text-[var(--accent)]">
+          <a href={SITE.calendly} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer" className="block font-medium text-[var(--accent)]">
             Book a conversation
           </a>
           <a href={`mailto:${SITE.email}`} className="block">

@@ -36,7 +36,7 @@ export function Nav() {
             </Link>
           ))}
         </nav>
-        <a className="btn" href={SITE.calendly} target="_blank" rel="noopener noreferrer">
+        <a className="btn" href={SITE.calendly} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">
           {CTA.short}
           <span className="arr">
             <Arrow size={14} />
@@ -55,7 +55,7 @@ export function Nav() {
             </Link>
           ))}
         </nav>
-        <a className="btn mt-3 w-full justify-between" href={SITE.calendly} target="_blank" rel="noopener noreferrer">
+        <a className="btn mt-3 w-full justify-between" href={SITE.calendly} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">
           {CTA.short}
           <span className="arr">
             <Arrow size={14} />

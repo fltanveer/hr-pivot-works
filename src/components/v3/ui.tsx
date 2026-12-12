@@ -74,7 +74,7 @@ export function Eyebrow({ children, className = "" }: { children: ReactNode; cla
 
 export function BookBtn({ label = CTA.short }: { label?: string }) {
   return (
-    <a className="btn" href={SITE.calendly} target="_blank" rel="noopener noreferrer">
+    <a className="btn" href={SITE.calendly} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">
       {label}
       <Arrow />
     </a>

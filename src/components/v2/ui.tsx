@@ -78,7 +78,7 @@ export function Label({ children, className = "" }: { children: ReactNode; class
 
 export function BookBtn({ label = CTA.short }: { label?: string }) {
   return (
-    <a className="btn2" href={SITE.calendly} target="_blank" rel="noopener noreferrer">
+    <a className="btn2" href={SITE.calendly} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">
       {label}
       <span className="dot">
         <ArrowUpRight />

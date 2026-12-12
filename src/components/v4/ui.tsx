@@ -34,7 +34,7 @@ export function More({ href, children, external }: { href: string; children: Rea
 
 export function BookPill({ label = CTA.short, small, ghost }: { label?: string; small?: boolean; ghost?: boolean }) {
   return (
-    <a className={`pill ${small ? "pill-sm" : ""} ${ghost ? "pill-ghost" : ""}`} href={SITE.calendly} target="_blank" rel="noopener noreferrer">
+    <a className={`pill ${small ? "pill-sm" : ""} ${ghost ? "pill-ghost" : ""}`} href={SITE.calendly} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">
       {label}
     </a>
   );

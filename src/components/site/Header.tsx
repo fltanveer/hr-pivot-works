@@ -121,10 +121,10 @@ export function Header() {
           <DesktopNav pathname={pathname} />
 
           <div className="flex items-center gap-2">
-            <a href={SITE.calendly} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm nav-cta hidden sm:inline-flex">
+            <a href={SITE.calendly} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm nav-cta hidden sm:inline-flex">
               {CTA.short}
               <Arrow />
-              <span className="sr-only"> (opens Calendly in a new tab)</span>
+              <span className="sr-only"> (opens the booking calendar)</span>
             </a>
             <button
               ref={toggle}
@@ -167,7 +167,7 @@ export function Header() {
                 <Arrow />
               </Link>
             ))}
-            <a href={SITE.calendly} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-8">
+            <a href={SITE.calendly} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-8">
               {CTA.full}
             </a>
             <p className="mt-3 text-center text-sm text-navy-600">{CTA.note}</p>

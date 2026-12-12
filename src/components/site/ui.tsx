@@ -30,10 +30,10 @@ export function BookButton({
   className?: string;
 }) {
   return (
-    <a href={SITE.calendly} target="_blank" rel="noopener noreferrer" className={`btn btn-${variant} ${className}`}>
+    <a href={SITE.calendly} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer" className={`btn btn-${variant} ${className}`}>
       {label}
       <Arrow />
-      <span className="sr-only"> (opens Calendly in a new tab)</span>
+      <span className="sr-only"> (opens the booking calendar)</span>
     </a>
   );
 }

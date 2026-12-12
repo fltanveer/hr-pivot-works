@@ -44,7 +44,7 @@ export function Header() {
             );
           })}
         </nav>
-        <a href={SITE.calendly} target="_blank" rel="noopener noreferrer" className="hdr-cta">
+        <a href={SITE.calendly} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer" className="hdr-cta">
           Book a conversation <ArrowUpRight size={14} />
         </a>
         <button
@@ -88,7 +88,7 @@ export function Header() {
               <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" className="ghost">
                 LinkedIn <ArrowUpRight size={14} />
               </a>
-              <a href={SITE.calendly} target="_blank" rel="noopener noreferrer" className="ghost">
+              <a href={SITE.calendly} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer" className="ghost">
                 Book a conversation <ArrowUpRight size={14} />
               </a>
               <Link href="/" className="ghost">
