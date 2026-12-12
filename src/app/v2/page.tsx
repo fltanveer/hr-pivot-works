@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Audiences, LatestPosts, ScrubWords, Steps, Testimonials, Faq } from "@/components/v2/sections";
 import { ServiceList } from "@/components/v2/ServiceList";
 import { BookBtn, Btn, Frame, Ghost, Label, Lines, Marquee, PivotMark } from "@/components/v2/ui";
-import { CREDENTIALS, FOCUS_AREAS, HERO, NUMBERS, SITE } from "@/content/site";
+import { FOCUS_AREAS, HERO, NUMBERS } from "@/content/home-first-copy";
+import { CREDENTIALS, SITE } from "@/content/site";
 import { FOCUS_IMG, IMG } from "@/content/v2";
 import { pageMeta } from "@/lib/seo";
 

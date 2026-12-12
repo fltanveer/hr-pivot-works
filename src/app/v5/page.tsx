@@ -1,6 +1,7 @@
 import { Audiences, ClosingRing, Faq, LatestPosts, Partners, ServiceGrid, Stats, Steps, Stories } from "@/components/v5/sections";
 import { BookBtn, Btn2, Chip, More, Photo, ProofHead, SectionHead } from "@/components/v5/ui";
-import { CREDENTIALS, FOCUS_AREAS, HERO, SITE } from "@/content/site";
+import { FOCUS_AREAS, HERO } from "@/content/home-first-copy";
+import { CREDENTIALS, SITE } from "@/content/site";
 import { FOCUS_IMG, IMG } from "@/content/v5";
 import { pageMeta } from "@/lib/seo";
 

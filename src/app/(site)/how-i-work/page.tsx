@@ -1,4 +1,5 @@
-import { HeroSpot, Spot } from "@/components/iso/Spot";
+import { Spot } from "@/components/iso/Spot";
+import { HeroScene } from "@/components/iso/scenes";
 import { ClosingCta, FaqSection, SectionHead, ServiceRows, Statement } from "@/components/sections/shared";
 import { ArrowLink, BookButton, JsonLd, PageHero } from "@/components/site/ui";
 import { STEPS } from "@/content/site";
@@ -33,7 +34,7 @@ export default function HowIWorkPage() {
           </>
         }
         lead="Every business is different. Some owners come to me with a specific problem. Others know something isn’t working but aren’t quite sure where to begin."
-        figure={<HeroSpot name="lead" />}
+        figure={<HeroScene name="sixSteps" />}
       >
         <BookButton />
       </PageHero>

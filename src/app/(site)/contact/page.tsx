@@ -1,4 +1,4 @@
-import { HeroSpot } from "@/components/iso/Spot";
+import { HeroScene } from "@/components/iso/scenes";
 import Image from "next/image";
 import { ContactForm } from "@/components/sections/Forms";
 import { FaqSection } from "@/components/sections/shared";
@@ -28,7 +28,7 @@ export default function ContactPage() {
           </>
         }
         lead="You don’t need to have all the answers. Sometimes an experienced, independent perspective is the best place to begin."
-        figure={<HeroSpot name="listen" />}
+        figure={<HeroScene name="contact" />}
       />
 
       <section className="section" aria-label="Ways to get in touch">

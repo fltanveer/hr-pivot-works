@@ -290,10 +290,30 @@ export function PostCard({ post, large }: { post: Post; large?: boolean }) {
 
 // Each path repeats every 1440 units, half its width, so sliding it by 50% loops without a seam.
 const WAVES = [
-  { d: "M0 190C240 110 480 110 720 190S1200 270 1440 190 1920 110 2160 190 2640 270 2880 190V320H0Z", fill: "#3e95cb", opacity: 0.22, speed: "46s", height: "h-[58%]" },
-  { d: "M0 210C180 150 540 270 720 210S1260 150 1440 210 1980 270 2160 210 2700 150 2880 210V320H0Z", fill: "#0396a8", opacity: 0.28, speed: "31s", height: "h-[46%]" },
-  { d: "M0 240C300 190 420 290 720 240S1140 190 1440 240 1860 290 2160 240 2580 190 2880 240V320H0Z", fill: "#aaebed", opacity: 0.16, speed: "22s", height: "h-[34%]" },
+  { d: "M0 190C240 110 480 110 720 190S1200 270 1440 190 1920 110 2160 190 2640 270 2880 190V320H0Z", fill: "#3e95cb", opacity: 0.22, speed: 46, height: "h-[58%]" },
+  { d: "M0 210C180 150 540 270 720 210S1260 150 1440 210 1980 270 2160 210 2700 150 2880 210V320H0Z", fill: "#0396a8", opacity: 0.28, speed: 31, height: "h-[46%]" },
+  { d: "M0 240C300 190 420 290 720 240S1140 190 1440 240 1860 290 2160 240 2580 190 2880 240V320H0Z", fill: "#aaebed", opacity: 0.16, speed: 22, height: "h-[34%]" },
 ];
+
+/**
+ * Three translucent swells rolling across the foot of a navy band, each at its own speed.
+ * `pace` above 1 moves them faster.
+ */
+export function Swells({ pace = 1 }: { pace?: number }) {
+  return WAVES.map((w) => (
+    <svg
+      key={w.speed}
+      aria-hidden
+      className={`statement-wave pointer-events-none absolute bottom-0 left-0 w-[200%] ${w.height}`}
+      style={{ animationDuration: `${Math.round(w.speed / pace)}s`, opacity: w.opacity }}
+      viewBox="0 0 2880 320"
+      preserveAspectRatio="none"
+      focusable="false"
+    >
+      <path d={w.d} fill={w.fill} />
+    </svg>
+  ));
+}
 
 /**
  * The statement band: one belief, set large over brand imagery.
@@ -320,18 +340,7 @@ export function Statement({
         <div className="statement-drift absolute -inset-[6%]">
           <Image src={image} alt="" fill sizes="110vw" className="object-cover object-bottom" />
         </div>
-        {WAVES.map((w) => (
-          <svg
-            key={w.speed}
-            className={`statement-wave absolute bottom-0 left-0 w-[200%] ${w.height}`}
-            style={{ animationDuration: w.speed, opacity: w.opacity }}
-            viewBox="0 0 2880 320"
-            preserveAspectRatio="none"
-            focusable="false"
-          >
-            <path d={w.d} fill={w.fill} />
-          </svg>
-        ))}
+        <Swells />
         <div
           className="absolute inset-0"
           style={{

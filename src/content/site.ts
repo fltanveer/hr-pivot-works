@@ -71,44 +71,140 @@ export const FOOTER_NAV = [
   },
 ] as const;
 
+/**
+ * Homepage copy: "HR Pivot Works homepage: draft copy v1" (Prue Sinclair, 7 Dec 2026)
+ * and "FAQ - The Challenge". Wording is hers; only punctuation is normalised.
+ */
 export const HERO = {
-  eyebrow: "Leadership, people & AI workforce advisory",
-  // One italic phrase per headline, per the brand kit.
-  h1: ["AI won’t transform your business.", "Your people will."],
-  standfirst: "Listen first. Redesign the work. Lead your people through change.",
-  body: "Most CEOs I talk to know AI will change their workforce. What they don’t know is where to start, or how to talk about it so their people don’t panic. That’s where I come in.",
-  proof: "25+ years beside founders, CEOs and boards",
+  eyebrow: "AI strategy and people advisory for founder-led businesses",
+  // The second part is the one highlighted phrase.
+  h1: ["Doing nothing about AI", "is now the riskier choice."],
+  body: "Your team is already using AI, with or without a plan. We help founders and CEOs roll it out on purpose: find where it pays off, decide what happens to the roles it changes, and protect your data, your culture and your margins along the way.",
+  cta: "Book a confidential 30-minute call",
+  secondary: "See the three paths",
+  trust: [
+    "Independent advisor",
+    "Former Chief People Officer and operations leader",
+    "25+ years with founders, boards and VC/PE-backed companies",
+  ],
 } as const;
 
 /** The figures the site itself states. Nothing here is estimated. */
-export const NUMBERS = [
+export const NUMBERS: { prefix?: string; value: string; unit: string; label: string }[] = [
   { value: "25+", unit: "years", label: "beside founders, CEOs and boards" },
   { value: "6", unit: "steps", label: "from Listen to Sustain, used as needed" },
-  { value: "5–200", unit: "employees", label: "small and growing businesses" },
+  { prefix: "Up to", value: "100", unit: "employees", label: "$1M–$50M revenue" },
   { value: "30", unit: "minutes", label: "complimentary first conversation" },
 ];
 
-export const FOCUS_AREAS = [
+export const COST_OF_WAITING = {
+  title: ["What “wait and see” is", "already costing you"],
+  items: [
+    {
+      lead: "Your data is leaving the building.",
+      body: "Staff are pasting client, financial and employee information into free AI tools you never approved.",
+    },
+    {
+      lead: "Competitors are getting the same work done in fewer hours.",
+      body: "The efficiency gap widens every quarter.",
+    },
+    {
+      lead: "The people decisions get harder, not easier.",
+      body: "Roles drift, good people get anxious, and the choices you eventually face are messier and more expensive.",
+    },
+  ],
+  bridge: ["A structured AI rollout costs less than an unmanaged one.", "Here’s how we help."],
+} as const;
+
+export const PATHS: {
+  letter: string;
+  name: string;
+  title: string;
+  body: string;
+  points: string[];
+  bestFor?: string;
+  cta: string;
+  image: string;
+}[] = [
   {
-    image: "/images/conversation.webp",
-    title: "Leadership & people challenges",
-    body: "Conflict between leaders, a struggling executive, a difficult termination. Experienced, independent advice for the decisions you can’t afford to get wrong.",
-    href: "/services/people-and-workforce-advisory",
-    link: "People & workforce advisory",
+    letter: "A",
+    name: "AI Workplace Assessment",
+    title: "See exactly where AI pays off in your business.",
+    body: "We analyze every role and workflow in your business, then hand you a clear, costed plan: where AI fits, what it saves, and what it means for your people.",
+    points: [
+      "Role-by-role AI opportunity analysis",
+      "People risk analysis and leadership readout",
+      "A plan to redeploy the capacity you free up",
+    ],
+    cta: "Book an assessment call",
+    image: "/images/notebook.webp",
   },
   {
-    image: "/images/thread.webp",
-    title: "Workforce transformation & AI",
-    body: "Start with the work, not the technology. Find the repetitive tasks first, then introduce AI that fits how your business actually runs.",
-    href: "/services/ai-and-workflow-transformation",
-    link: "AI & workflow transformation",
+    letter: "B",
+    name: "Culture Preservation",
+    title: "Adopt AI and keep your team.",
+    body: "For founders who want the efficiency gains without layoffs. We restructure roles, retrain and redeploy people into the work that grows the business, so you keep the productivity gains and the knowledge, loyalty and trust you’ve built.",
+    points: [
+      "Role redesign and restructuring",
+      "Redeployment and upskilling plans",
+      "Change communication that keeps people engaged",
+    ],
+    bestFor: "Businesses where the team and culture are the competitive edge.",
+    cta: "Explore this path",
+    image: "/images/round-table.webp",
   },
   {
-    image: "/images/keys.webp",
-    title: "Organizational change & growth",
-    body: "Growth, investment, a merger or succession. Practical support through the people decisions that affect performance and value.",
-    href: "/services/business-ownership-investment-and-transition-advisory",
-    link: "Ownership & transition advisory",
+    letter: "C",
+    name: "Workforce Transition",
+    title: "When roles must change, handle it right.",
+    body: "Sometimes AI means fewer roles. We help you make those decisions carefully and carry them out professionally: what to say, when, and to whom, how to reduce legal and reputational risk, and how to keep the people you can’t afford to lose.",
+    points: [
+      "Controlled messaging and timing",
+      "Legal, compliance and reputational risk reduction",
+      "Retention plans for key talent",
+    ],
+    bestFor: "Founders who know changes are coming and want them done well.",
+    cta: "Talk it through confidentially",
+    image: "/images/door.webp",
+  },
+];
+
+export const DATA_PROTECTION = {
+  eyebrow: "Built into every path: AI use and data protection",
+  title: ["End the AI Wild West", "in your business."],
+  body: "In most small businesses, AI use is already happening in the shadows. We set clear AI use policies, approved tools and practical guardrails, so adoption becomes an advantage instead of a compliance or data-breach risk.",
+} as const;
+
+export const WHY = {
+  eyebrow: "Why HR Pivot Works",
+  title: ["An independent outside advisor,", "not another layer of HR."],
+  body: [
+    "Prue brings Chief People Officer and operations experience across startups, scale-ups, PE portfolio companies and turnarounds. She understands headcount as a P&L line and people as the business.",
+    "Because we sit outside your organization, employees speak candidly and you get an honest read. Our AI assessment technology then turns that read into hard numbers.",
+  ],
+} as const;
+
+export const WHO = "Founders, owners and CEOs of businesses with up to 100 employees and $1M to $50M in annual revenue, usually without an in-house HR team or with a small one, who know AI matters and want to get it right the first time.";
+
+export const CHALLENGES = [
+  { q: "I don’t know where to start.", a: "Get a practical AI roadmap designed around your business, not someone else’s." },
+  { q: "My employees are afraid of AI.", a: "Turn uncertainty into confidence and help your people become part of the transformation." },
+  {
+    q: "My competitors are adopting AI.",
+    a: "Identify opportunities to improve productivity and stay competitive without making expensive mistakes.",
+  },
+  {
+    q: "I don’t know what jobs AI will replace.",
+    a: "Understand how AI will change roles and responsibilities before making workforce decisions.",
+  },
+  {
+    q: "I can’t afford a massive AI initiative.",
+    a: "Start small, identify high-value opportunities, and build a plan that fits your resources.",
+  },
+  { q: "I don’t want to lose good employees.", a: "Retain valuable talent by helping employees evolve alongside the technology." },
+  {
+    q: "My employees are already using AI.",
+    a: "Establish sensible guidelines and help your workforce use AI safely and effectively.",
   },
 ];
 

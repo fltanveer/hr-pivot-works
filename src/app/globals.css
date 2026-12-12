@@ -449,6 +449,64 @@ li {
 .iso .ln-faint {
   stroke-opacity: 0.35;
 }
+.iso .f-ink {
+  fill: var(--iso-ink);
+}
+.iso .ln-cyan {
+  stroke: var(--iso-accent-soft);
+}
+.iso .ln-paper {
+  stroke: var(--iso-paper);
+}
+/* Swept outline behind a solid: ink, one line-width larger than the shape. */
+.iso .sil {
+  fill: var(--iso-ink);
+  stroke: var(--iso-ink);
+  stroke-width: calc(var(--iso-sw, 1.3) * 1px);
+  stroke-linejoin: round;
+}
+.iso .iso-thin {
+  stroke-width: calc(var(--iso-sw, 1.3) * 0.66px);
+}
+.iso-letter {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.iso-shadow {
+  fill: rgb(1 39 78 / 0.16);
+  filter: blur(12px);
+}
+.iso-arm {
+  fill: none;
+  stroke: var(--iso-ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.iso-pen {
+  fill: none;
+  stroke-linecap: butt;
+}
+.iso-pen-ink {
+  stroke: var(--iso-ink);
+  stroke-width: 15;
+}
+.iso-pen-body {
+  stroke: var(--iso-accent);
+  stroke-width: 12;
+}
+.iso-pen-end {
+  stroke: var(--iso-paper);
+  stroke-width: 12;
+}
+.iso-write,
+.iso-trace,
+.iso-trace-tip {
+  fill: none;
+  stroke: var(--iso-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 }
 
@@ -792,31 +850,188 @@ li {
   }
 }
 
-/* ---------- Hero isometric scenes ----------
-   After drawing in: a slow float, dashed routes that travel, an accent that breathes. */
+/* ---------- Hero scenes on the inner pages ----------
+   Positions are animated by <Move>; these are the few effects that are not movement. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-iso .iso-float {
-    animation: hero-iso-float 6.5s ease-in-out infinite;
-  }
-  .hero-iso .ln-dash {
+  .hero-scene .ln-dash {
     animation: iso-march 1.6s linear infinite;
   }
-  .hero-iso .f-accent,
-  .hero-iso .f-accent-soft {
-    animation: hero-iso-glow 3.4s ease-in-out infinite;
+  .hero-scene .iso-pin {
+    animation: iso-pin 4s var(--ease-out) infinite;
+  }
+  .hero-scene .iso-steam {
+    animation: iso-steam 4.6s ease-in-out infinite;
+  }
+  .hero-scene .iso-trace {
+    stroke-dasharray: 1;
+    animation: iso-trace 6s ease-in-out infinite;
+  }
+  .hero-scene .iso-trace-tip {
+    animation: iso-trace-tip 6s ease-in-out infinite;
+  }
+  .hero-scene .iso-write {
+    stroke-dasharray: 1;
+    animation: 9s linear infinite;
+  }
+  .hero-scene .iso-write-0 {
+    animation-name: iso-write-0;
+  }
+  .hero-scene .iso-write-1 {
+    animation-name: iso-write-1;
+  }
+  .hero-scene .iso-write-2 {
+    animation-name: iso-write-2;
+  }
+  .hero-scene[data-paused="true"] * {
+    animation-play-state: paused !important;
   }
 }
 
-@keyframes hero-iso-float {
-  50% {
-    transform: translateY(-9px);
+@keyframes iso-pin {
+  0%,
+  30%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: translateY(-7px);
   }
 }
 
-@keyframes hero-iso-glow {
-  50% {
-    filter: saturate(1.7) brightness(0.92);
+@keyframes iso-steam {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(6px);
   }
+  50% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes iso-trace {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  40%,
+  92% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes iso-trace-tip {
+  0%,
+  36%,
+  100% {
+    opacity: 0;
+  }
+  42%,
+  92% {
+    opacity: 1;
+  }
+}
+
+/* Timed to the pencil in the notebook scene. */
+@keyframes iso-write-0 {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  18%,
+  88% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  94%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes iso-write-1 {
+  0%,
+  28% {
+    stroke-dashoffset: 1;
+  }
+  46%,
+  88% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  94%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes iso-write-2 {
+  0%,
+  56% {
+    stroke-dashoffset: 1;
+  }
+  74%,
+  88% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  94%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+/* ---------- Route into the three paths ----------
+   Dashes travel down to the headline, then split toward the three cards. */
+.path-route {
+  overflow: visible;
+}
+
+.path-route :is(path, line) {
+  fill: none;
+  stroke: var(--color-teal-500);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 5 6;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .path-route :is(path, line):not(.path-route-tip) {
+    animation: iso-march 900ms linear infinite;
+  }
+}
+
+.path-route .path-route-tip {
+  stroke-dasharray: none;
+  stroke-linejoin: round;
+}
+
+/* Fixes the route to the edge of the band while its dashes travel. */
+.path-route .path-route-start {
+  fill: var(--color-teal-500);
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.path-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  width: 44px;
+  height: 44px;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  background: var(--color-teal-600);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: var(--shadow-float);
 }
 
 /* ---------- Back to top ---------- */

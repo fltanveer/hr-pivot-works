@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Late } from "@/components/site/Late";
 import { HeroWave } from "@/components/sections/HeroWave";
 import { ClosingCta, PostCard, PostCover, SectionHead } from "@/components/sections/shared";
 import { ArrowLink, Breadcrumbs, JsonLd, Rich } from "@/components/site/ui";
@@ -35,7 +36,9 @@ function group(body: PostBlock[]) {
 export default function PostPage(props: PageProps<"/insights/[slug]">) {
   return (
     <Suspense fallback={<div className="min-h-dvh" />}>
-      <Content params={props.params} />
+      <Late>
+        <Content params={props.params} />
+      </Late>
     </Suspense>
   );
 }

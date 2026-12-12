@@ -148,7 +148,7 @@ export function PageHero({
             </div>
           )}
         </div>
-        {figure && <div className="mx-auto w-full max-w-[420px] lg:col-span-5">{figure}</div>}
+        {figure && <div className="mx-auto w-full max-w-[560px] lg:col-span-5">{figure}</div>}
       </div>
     </section>
   );

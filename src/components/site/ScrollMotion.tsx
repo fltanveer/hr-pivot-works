@@ -44,10 +44,10 @@ export function ScrollMotion() {
     const tweens: gsap.core.Animation[] = [];
 
     // Content inside <Suspense> can arrive after this effect runs, so each
-    // element is registered once, whenever it shows up.
+    // element is registered once, whenever it shows up and has hydrated (see Late).
     const seen = new WeakSet<Element>();
     const fresh = <T extends Element>(selector: string) =>
-      gsap.utils.toArray<T>(selector).filter((el) => !seen.has(el) && (seen.add(el), true));
+      gsap.utils.toArray<T>(selector).filter((el) => !seen.has(el) && !el.closest('[data-late="waiting"]') && (seen.add(el), true));
 
     const scan = () => {
       const reveals = fresh<HTMLElement>("[data-reveal]");
@@ -99,7 +99,7 @@ export function ScrollMotion() {
       frame = requestAnimationFrame(scan);
     });
     const main = document.getElementById("main");
-    if (main) observer.observe(main, { childList: true, subtree: true });
+    if (main) observer.observe(main, { childList: true, subtree: true, attributeFilter: ["data-late"] });
 
     return () => {
       observer.disconnect();

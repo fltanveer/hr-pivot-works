@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { Faq } from "@/components/v4/sections";
 import { BookPill, More, PageIntro } from "@/components/v4/ui";
-import { HERO, STEPS } from "@/content/site";
+import { HERO } from "@/content/home-first-copy";
+import { STEPS } from "@/content/site";
 import { HOW_FLEX, HOW_INTRO, STEP_IMG } from "@/content/v4";
 import { pageMeta } from "@/lib/seo";
 

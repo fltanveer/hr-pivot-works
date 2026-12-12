@@ -1,4 +1,4 @@
-import { HeroSpot } from "@/components/iso/Spot";
+import { HeroScene } from "@/components/iso/scenes";
 import { NewsletterForm } from "@/components/sections/Forms";
 import { ClosingCta, PostCard } from "@/components/sections/shared";
 import { JsonLd, PageHero } from "@/components/site/ui";
@@ -34,7 +34,7 @@ export default function InsightsPage() {
           </>
         }
         lead="Real experiences. Practical insights. Fresh perspectives on leadership, people and AI."
-        figure={<HeroSpot name="assess" />}
+        figure={<HeroScene name="notebook" />}
       />
 
       <section className="section" aria-labelledby="articles-title">

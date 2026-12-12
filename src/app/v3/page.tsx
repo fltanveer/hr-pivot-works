@@ -4,7 +4,8 @@ import { Audiences, Digest, Faq, FinalCta, SectionHead, ServiceGrid, Testimonial
 import { Story } from "@/components/v3/Story";
 import { Bloom, BookBtn, Eyebrow, Ghost, More, Pic, Tonal } from "@/components/v3/ui";
 import { SERVICES } from "@/content/services";
-import { FOCUS_AREAS, HERO, NUMBERS, SITE } from "@/content/site";
+import { FOCUS_AREAS, HERO, NUMBERS } from "@/content/home-first-copy";
+import { SITE } from "@/content/site";
 import { FOCUS_IMG, IMG, SURFACED, v3 } from "@/content/v3";
 import { pageMeta } from "@/lib/seo";
 

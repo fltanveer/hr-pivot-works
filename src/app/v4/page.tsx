@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { Audiences, Faq, LatestPosts, Quotes, ServiceBento, StepsRail } from "@/components/v4/sections";
 import { BookPill, More, Pic } from "@/components/v4/ui";
-import { CREDENTIALS, FOCUS_AREAS, HERO, NUMBERS, SITE } from "@/content/site";
+import { FOCUS_AREAS, HERO, NUMBERS } from "@/content/home-first-copy";
+import { CREDENTIALS, SITE } from "@/content/site";
 import { FOCUS_IMG, IMG } from "@/content/v4";
 import { pageMeta } from "@/lib/seo";
 

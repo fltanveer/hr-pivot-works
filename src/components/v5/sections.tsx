@@ -3,7 +3,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { POSTS, coverFor, formatDate, type Post } from "@/content/posts";
 import { SERVICES } from "@/content/services";
-import { AUDIENCES, CTA, FAQ, NUMBERS, PEOPLE, STEPS, TESTIMONIALS } from "@/content/site";
+import { NUMBERS } from "@/content/home-first-copy";
+import { AUDIENCES, CTA, FAQ, PEOPLE, STEPS, TESTIMONIALS } from "@/content/site";
 import { AUDIENCE_IMG, BRAND_SHAPES, RING, SERVICE_IMG, STEP_IMG, STORY_LABEL, v5 } from "@/content/v5";
 import { Arrow, BookBtn, Chip, SectionHead } from "./ui";
 

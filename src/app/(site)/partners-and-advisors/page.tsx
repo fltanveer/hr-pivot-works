@@ -1,4 +1,4 @@
-import { HeroSpot } from "@/components/iso/Spot";
+import { HeroScene } from "@/components/iso/scenes";
 import Image from "next/image";
 import { ClosingCta, SectionHead } from "@/components/sections/shared";
 import { ArrowLink, BookButton, JsonLd, PageHero } from "@/components/site/ui";
@@ -26,7 +26,7 @@ export default function PartnersPage() {
           </>
         }
         lead="When you work with HR Pivot Works, you work directly with me. When your business needs technology expertise, I bring in specialists I know and trust, people who share my belief that technology should serve your people, not the other way around."
-        figure={<HeroSpot name="implement" />}
+        figure={<HeroScene name="partners" />}
       />
 
       <section className="section" aria-labelledby="prue-title">
