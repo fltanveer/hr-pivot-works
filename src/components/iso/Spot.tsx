@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Arch, Box, Cylinder, Iso, Path3, Pawn, Ring, Tile } from "./iso";
+import { Box, Cylinder, Iso, Path3, Pawn, Ring, Tile } from "./iso";
 
 /**
  * Spot illustrations. Each is a small scene on the same plate, built from
@@ -12,10 +12,7 @@ export type SpotName =
   | "workflow"
   | "lead"
   | "implement"
-  | "growth"
-  | "people"
-  | "bridge"
-  | "globe";
+  | "growth";
 
 const Plate = () => <Box x={-78} y={-78} z={-8} w={156} d={156} h={8} />;
 
@@ -85,45 +82,6 @@ const SCENES: Record<SpotName, ReactNode> = {
       <Box x={-46} y={16} w={92} d={36} h={14} />
     </>
   ),
-  // The people of the business, on one platform.
-  people: (
-    <>
-      <Plate />
-      <Cylinder x={0} y={0} r={54} h={8} />
-      <Pawn x={-22} y={-22} z={8} />
-      <Pawn x={22} y={-14} z={8} accent h={30} r={9} />
-      <Pawn x={-14} y={24} z={8} />
-      <Pawn x={26} y={28} z={8} />
-    </>
-  ),
-  // Two sides of a transition, joined by the arch.
-  bridge: (
-    <>
-      <Box x={-78} y={-78} z={-8} w={156} d={62} h={8} />
-      <Pawn x={-36} y={-48} />
-      <Box x={-78} y={16} z={-8} w={156} d={62} h={8} />
-      <Arch xc={14} y={-34} d={68} R={34} ri={20} leg={0} z={-4} />
-      <Box x={-52} y={34} w={16} d={16} h={16} accent />
-      <Pawn x={46} y={50} />
-    </>
-  ),
-  // A world of work: one globe, places marked on it.
-  globe: (
-    <>
-      <Plate />
-      <Cylinder x={0} y={0} r={26} h={8} />
-      <g>
-        <circle cx={0} cy={-56} r={44} className="face f-top" />
-        <circle cx={0} cy={-56} r={44} pathLength={1} className="ln" />
-        <ellipse cx={0} cy={-56} rx={44} ry={16} pathLength={1} className="ln ln-faint" />
-        <ellipse cx={0} cy={-56} rx={18} ry={44} pathLength={1} className="ln ln-faint" />
-        <path d="M-41 -72 Q0 -58 41 -72" pathLength={1} className="ln ln-faint" />
-        <path d="M-22 -66 Q10 -30 30 -44" pathLength={1} className="ln ln-accent ln-dash" />
-        <circle cx={-22} cy={-66} r={4} className="face f-accent" />
-        <circle cx={30} cy={-44} r={4} className="face f-accent" />
-      </g>
-    </>
-  ),
 };
 
 export function Spot({
@@ -143,14 +101,5 @@ export function Spot({
     <Iso viewBox="-140 -118 280 216" ox={0} oy={0} className={`${onNavy ? "on-navy" : ""} ${className}`} draw={draw} title={title}>
       <g className="iso-float">{SCENES[name]}</g>
     </Iso>
-  );
-}
-
-/** A spot scene for page heroes: it draws in, then keeps a slow float, marching routes and a breathing accent. */
-export function HeroSpot({ name, title }: { name: SpotName; title?: string }) {
-  return (
-    <div className="hero-iso mx-auto w-full max-w-[440px]">
-      <Spot name={name} className="w-full" title={title} />
-    </div>
   );
 }

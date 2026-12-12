@@ -1,8 +1,9 @@
-import { HeroSpot, type SpotName } from "@/components/iso/Spot";
+import { HeroScene, type SceneName } from "@/components/iso/scenes";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Late } from "@/components/site/Late";
 import { CardWave, ClosingCta, FaqSection, ProcessSteps, SectionHead } from "@/components/sections/shared";
 import { Arrow, ArrowLink, BookButton, Check, JsonLd, PageHero } from "@/components/site/ui";
 import { SERVICES, getService } from "@/content/services";
@@ -10,13 +11,13 @@ import { CTA, TESTIMONIALS } from "@/content/site";
 import { breadcrumbLd, faqLd, pageMeta, serviceLd } from "@/lib/seo";
 
 // One isometric scene per service for the hero.
-const SERVICE_SPOT: Record<string, SpotName> = {
-  "listening-and-workforce-insight": "listen",
-  "ai-and-workflow-transformation": "workflow",
-  "business-and-leadership-advisory": "assess",
+const SERVICE_SCENE: Record<string, SceneName> = {
+  "listening-and-workforce-insight": "listening",
+  "ai-and-workflow-transformation": "machine",
+  "business-and-leadership-advisory": "maze",
   "people-and-workforce-advisory": "people",
-  "leadership-coaching-and-organizational-change": "lead",
-  "business-ownership-investment-and-transition-advisory": "bridge",
+  "leadership-coaching-and-organizational-change": "coaching",
+  "business-ownership-investment-and-transition-advisory": "ownership",
   "immigration-and-global-workforce-advisory": "globe",
 };
 
@@ -43,7 +44,9 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
 export default function ServicePage(props: PageProps<"/services/[slug]">) {
   return (
     <Suspense fallback={<div className="min-h-dvh" />}>
-      <Content params={props.params} />
+      <Late>
+        <Content params={props.params} />
+      </Late>
     </Suspense>
   );
 }
@@ -76,7 +79,7 @@ async function Content({ params }: { params: PageProps<"/services/[slug]">["para
         eyebrow="Service"
         title={s.name}
         lead={s.tagline}
-        figure={<HeroSpot name={SERVICE_SPOT[s.slug] ?? "assess"} />}
+        figure={<HeroScene name={SERVICE_SCENE[s.slug] ?? "office"} />}
       >
         <BookButton />
         <p className="mt-3 text-sm text-navy-600">{CTA.note}</p>

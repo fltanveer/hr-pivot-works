@@ -1,4 +1,4 @@
-import { HeroSpot } from "@/components/iso/Spot";
+import { HeroScene } from "@/components/iso/scenes";
 import Image from "next/image";
 import { ClosingCta, FaqSection, SectionHead, ServiceRows, TestimonialsSection } from "@/components/sections/shared";
 import { ArrowLink, BookButton, JsonLd, PageHero } from "@/components/site/ui";
@@ -27,7 +27,7 @@ export default function WhoIWorkWithPage() {
           </>
         }
         lead="I work alongside founders, CEOs, business owners, family enterprises, investors, and executive teams navigating growth, leadership challenges, organizational change, and complex workforce decisions."
-        figure={<HeroSpot name="people" />}
+        figure={<HeroScene name="street" />}
       >
         <BookButton />
       </PageHero>

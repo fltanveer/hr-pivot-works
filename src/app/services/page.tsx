@@ -1,4 +1,4 @@
-import { HeroSpot } from "@/components/iso/Spot";
+import { HeroScene } from "@/components/iso/scenes";
 import Link from "next/link";
 import Image from "next/image";
 import { CardWave, ClosingCta, FaqSection, ProcessSteps, SectionHead } from "@/components/sections/shared";
@@ -29,7 +29,7 @@ export default function ServicesPage() {
           </>
         }
         lead="From everyday leadership challenges to major business and workforce changes, I help founders, CEOs, and business owners make better decisions, solve difficult problems, and build stronger organizations."
-        figure={<HeroSpot name="workflow" />}
+        figure={<HeroScene name="office" />}
       >
         <BookButton />
       </PageHero>

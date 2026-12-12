@@ -1,4 +1,4 @@
-import { HeroSpot } from "@/components/iso/Spot";
+import { HeroScene } from "@/components/iso/scenes";
 import Image from "next/image";
 import { ClosingCta } from "@/components/sections/shared";
 import { BookButton, JsonLd, PageHero } from "@/components/site/ui";
@@ -23,7 +23,7 @@ export default function TestimonialsPage() {
             What leaders and colleagues <em>say about Prue.</em>
           </>
         }
-        figure={<HeroSpot name="growth" />}
+        figure={<HeroScene name="testimonials" />}
       >
         <BookButton />
       </PageHero>

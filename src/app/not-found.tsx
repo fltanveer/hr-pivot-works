@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HeroSpot } from "@/components/iso/Spot";
+import { HeroScene } from "@/components/iso/scenes";
 import { HeroWave } from "@/components/sections/HeroWave";
 import { ArrowLink } from "@/components/site/ui";
 
@@ -22,7 +22,7 @@ export default function NotFound() {
             <ArrowLink href="/insights">From the Field</ArrowLink>
           </div>
         </div>
-        <HeroSpot name="bridge" />
+        <HeroScene name="signpost" />
       </div>
     </section>
   );
