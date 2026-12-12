@@ -7,7 +7,7 @@ import { CTA, SITE } from "@/content/site";
 import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Contact HR Pivot Works | Naples, Florida",
+  title: "Contact HR Pivot Works | Boston, New York, Florida",
   description:
     "Contact Prue Sinclair at HR Pivot Works, or book a complimentary, confidential 30-minute conversation about your people, leadership or AI plans.",
   path: "/contact",
@@ -69,11 +69,9 @@ export default function ContactPage() {
                 </dd>
               </div>
               <div>
-                <dt className="text-sm font-semibold text-navy-900">Office</dt>
+                <dt className="text-sm font-semibold text-navy-900">Locations</dt>
                 <dd className="mt-1 text-navy-700">
-                  {SITE.address.street}
-                  <br />
-                  {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
+                  {SITE.locations}
                 </dd>
               </div>
               <div>

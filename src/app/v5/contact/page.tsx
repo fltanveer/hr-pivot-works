@@ -7,7 +7,7 @@ import { IMG } from "@/content/v5";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Contact HR Pivot Works | Naples, Florida",
+  title: "Contact HR Pivot Works | Boston, New York, Florida",
   description:
     "Contact Prue Sinclair at HR Pivot Works, or book a complimentary, confidential 30-minute conversation about your people, leadership or AI plans.",
   path: "/contact",
@@ -35,9 +35,9 @@ export default function V5Contact() {
                 </dd>
               </div>
               <div className="card p-5" data-rise="">
-                <dt className="eyebrow">Office</dt>
+                <dt className="eyebrow">Locations</dt>
                 <dd className="mt-2 font-semibold text-[var(--ink)]">
-                  {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
+                  {SITE.locations}
                 </dd>
               </div>
             </dl>
@@ -52,7 +52,7 @@ export default function V5Contact() {
         </div>
       </section>
       <div className="wrap pb-24">
-        <Photo image={IMG.walk} className="aspect-[16/7]" pins={[{ label: SITE.areas.join(" · "), mark: "FL", color: "#aaebed", style: { bottom: "8%", left: "4%" } }]} />
+        <Photo image={IMG.walk} className="aspect-[16/7]" pins={[{ label: SITE.areas.join(" · "), mark: "US", color: "#aaebed", style: { bottom: "8%", left: "4%" } }]} />
       </div>
       <Faq indexes={[0, 6, 7]} />
     </>

@@ -14,7 +14,7 @@ export function Footer() {
           <p className="mt-5 max-w-[38ch] text-navy-200">{SITE.descriptor} for founders, CEOs, business owners and boards.</p>
           <address className="mt-6 space-y-1 text-sm not-italic text-navy-300">
             <p>
-              {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
+              {SITE.locations}
             </p>
             <p>
               <a href={`mailto:${SITE.email}`} className="text-white underline underline-offset-4">

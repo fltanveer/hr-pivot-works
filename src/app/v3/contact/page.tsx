@@ -7,7 +7,7 @@ import { IMG } from "@/content/v3";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Contact HR Pivot Works | Naples, Florida",
+  title: "Contact HR Pivot Works | Boston, New York, Florida",
   description:
     "Contact Prue Sinclair at HR Pivot Works, or book a complimentary, confidential 30-minute conversation about your people, leadership or AI plans.",
   path: "/contact",
@@ -37,9 +37,9 @@ export default function V3Contact() {
                 </dd>
               </div>
               <div className="card p-5" data-up="">
-                <dt className="mono">Office</dt>
+                <dt className="mono">Locations</dt>
                 <dd className="mt-2 font-medium">
-                  {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
+                  {SITE.locations}
                 </dd>
               </div>
             </dl>

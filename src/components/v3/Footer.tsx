@@ -11,7 +11,7 @@ export function Footer() {
         <div className="md:col-span-4">
           <Image src="/brand/logo-compact-white.png" alt={SITE.name} width={1484} height={190} className="h-[20px] w-auto" />
           <p className="dim mt-5 max-w-[34ch] text-[14px]">
-            {SITE.descriptor}. {SITE.areas.join(" and ")}.
+            {SITE.descriptor}.
           </p>
           <a href={`mailto:${SITE.email}`} className="link mt-5">
             {SITE.email}
@@ -55,7 +55,7 @@ export function Footer() {
       <div className="wrap mt-16 flex flex-wrap justify-between gap-3 border-t border-[var(--line)] py-6 text-[13px]">
         <p className="mute">© <CurrentYear /> {SITE.legalName}</p>
         <p className="mute">
-          {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
+          {SITE.locations}
         </p>
       </div>
       <p

@@ -23,7 +23,7 @@ export function Footer() {
       <div className="s-gray text-[12px] leading-[1.33] text-[#6e6e73]">
         <div className="wrap py-10">
           <p className="border-b border-[var(--line)] pb-4">
-            {SITE.descriptor}. Serving founders, CEOs and boards from {SITE.areas.join(" and ")}. The first conversation is complimentary and
+            {SITE.descriptor}. Serving founders, CEOs and boards from Boston, New York and Florida. The first conversation is complimentary and
             confidential.
           </p>
           <div className="grid gap-8 py-6 sm:grid-cols-2 md:grid-cols-4">
@@ -65,7 +65,7 @@ export function Footer() {
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-4">
             <p>Copyright © <CurrentYear /> {SITE.legalName}. All rights reserved.</p>
             <p>
-              {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
+              {SITE.locations}
             </p>
             <Link href="/" className="text-[var(--ink)] hover:underline">
               View the classic design

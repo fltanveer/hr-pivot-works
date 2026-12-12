@@ -34,7 +34,7 @@ export function Footer() {
         <div className="mt-24 grid gap-12 border-t border-[var(--line-night)] pt-14 md:grid-cols-12">
           <div className="md:col-span-4">
             <Image src="/brand/logo-primary-white.png" alt={SITE.name} width={1144} height={607} className="h-auto w-40" />
-            <p className="mt-6 max-w-[34ch] text-[var(--on-night-2)]">{SITE.descriptor}. {SITE.areas.join(" and ")}.</p>
+            <p className="mt-6 max-w-[34ch] text-[var(--on-night-2)]">{SITE.descriptor}.</p>
           </div>
           {FOOTER_NAV.map((col) => (
             <nav key={col.title} aria-label={col.title} className="md:col-span-2">
@@ -77,7 +77,7 @@ export function Footer() {
             © <CurrentYear /> {SITE.legalName}
           </p>
           <p>
-            {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
+            {SITE.locations}
           </p>
           <Link href="/" className="ghost">
             View the classic design

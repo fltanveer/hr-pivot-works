@@ -6,7 +6,7 @@ import { CONTACT_INTRO, IMG } from "@/content/v2";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Contact HR Pivot Works | Naples, Florida",
+  title: "Contact HR Pivot Works | Boston, New York, Florida",
   description:
     "Contact Prue Sinclair at HR Pivot Works, or book a complimentary, confidential 30-minute conversation about your people, leadership or AI plans.",
   path: "/contact",
@@ -36,14 +36,10 @@ export default function V2Contact() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="label text-[var(--on-night-2)]">Office</dt>
+                  <dt className="label text-[var(--on-night-2)]">Locations</dt>
                   <dd className="mt-1 text-xl">
-                    {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
+                    {SITE.locations}
                   </dd>
-                </div>
-                <div>
-                  <dt className="label text-[var(--on-night-2)]">Based in</dt>
-                  <dd className="mt-1 text-xl">{SITE.areas.join(" and ")}</dd>
                 </div>
               </dl>
             </div>

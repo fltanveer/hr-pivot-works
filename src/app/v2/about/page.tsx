@@ -28,7 +28,7 @@ export default function V2About() {
             <div className="frame aspect-[4/5] rounded-[4px]" data-wipe="">
               <Image src="/people/prue-sinclair.webp" alt="Prue Sinclair, founder of HR Pivot Works" width={1000} height={1000} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" />
             </div>
-            <p className="label muted mt-4">{SITE.founder} · Naples, FL</p>
+            <p className="label muted mt-4">{SITE.founder} · Florida</p>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <Label className="muted">Who I am</Label>

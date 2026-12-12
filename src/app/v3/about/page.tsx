@@ -30,7 +30,7 @@ export default function V3About() {
                 <span className="dot" />
                 {SITE.founder}
               </span>
-              <span className="badge !border-transparent !bg-white">Naples, FL</span>
+              <span className="badge !border-transparent !bg-white">Florida</span>
             </div>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">

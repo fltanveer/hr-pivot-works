@@ -14,16 +14,11 @@ export const SITE = {
   calendly: "https://calendly.com/prudence-prudencesinclair/30min",
   linkedin: "https://www.linkedin.com/in/prudencesinclair",
   x: "https://x.com/SinclairPr64047",
-  address: {
-    street: "5660 Strand Court, Ste A223",
-    city: "Naples",
-    region: "FL",
-    postalCode: "34110",
-    country: "US",
-  },
-  areas: ["Naples, Florida", "Boston, Massachusetts"],
+  /** Shown wherever the site gives an address. The mailing address is only in the legal pages. */
+  locations: "Boston MA - New York - Florida",
+  areas: ["Boston", "New York", "Florida"],
   description:
-    "Prue Sinclair advises founders and CEOs in Naples, Florida and Boston on AI, leadership and workforce change, starting with the people who do the work.",
+    "Prue Sinclair advises founders and CEOs in Boston, New York and Florida on AI, leadership and workforce change, starting with the people who do the work.",
 } as const;
 
 export const CTA = {

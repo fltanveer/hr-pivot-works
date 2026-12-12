@@ -45,15 +45,7 @@ export const organizationLd = {
   logo: abs("/brand/logo-primary-color.png"),
   image: abs("/brand/logo-primary-color.png"),
   email: SITE.email,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: SITE.address.street,
-    addressLocality: SITE.address.city,
-    addressRegion: SITE.address.region,
-    postalCode: SITE.address.postalCode,
-    addressCountry: SITE.address.country,
-  },
-  areaServed: ["US"],
+  areaServed: [...SITE.areas, "US"],
   founder: { "@id": abs("/about#prue-sinclair") },
   sameAs: [SITE.linkedin, SITE.x],
   knowsAbout: [
