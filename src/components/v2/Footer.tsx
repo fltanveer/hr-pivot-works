@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CurrentYear } from "@/components/site/CurrentYear";
 import { CTA, FOOTER_NAV, SITE } from "@/content/site";
 import { v2 } from "@/content/v2";
 import { ArrowUpRight, PivotMark } from "./ui";
 
 export function Footer() {
-  const year = 2026;
   return (
     <footer className="night relative overflow-hidden">
       <div className="wrap pt-28 md:pt-40">
@@ -15,6 +15,7 @@ export function Footer() {
         </p>
         <a
           href={SITE.calendly}
+          aria-haspopup="dialog"
           target="_blank"
           rel="noopener noreferrer"
           className="group mt-6 flex items-end justify-between gap-6"
@@ -73,7 +74,7 @@ export function Footer() {
 
         <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line-night)] py-8 text-sm text-[var(--on-night-2)]">
           <p>
-            © {year} {SITE.legalName}
+            © <CurrentYear /> {SITE.legalName}
           </p>
           <p>
             {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}

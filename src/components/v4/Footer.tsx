@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CurrentYear } from "@/components/site/CurrentYear";
 import { CTA, FOOTER_NAV, SITE } from "@/content/site";
 import { v4 } from "@/content/v4";
 import { BookPill } from "./ui";
@@ -62,7 +63,7 @@ export function Footer() {
             </nav>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-4">
-            <p>Copyright © 2026 {SITE.legalName}. All rights reserved.</p>
+            <p>Copyright © <CurrentYear /> {SITE.legalName}. All rights reserved.</p>
             <p>
               {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
             </p>

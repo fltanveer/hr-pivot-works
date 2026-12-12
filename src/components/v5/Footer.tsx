@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/site/Logo";
+import { CurrentYear } from "@/components/site/CurrentYear";
 import { FOOTER_NAV, SITE } from "@/content/site";
 import { v5 } from "@/content/v5";
 
@@ -50,7 +51,7 @@ export function Footer() {
         </div>
       </div>
       <div className="wrap flex flex-wrap justify-between gap-3 border-t border-white/10 py-6 text-[13px] text-[#92a3b9]">
-        <p>© 2026 {SITE.legalName}</p>
+        <p>© <CurrentYear /> {SITE.legalName}</p>
         <p>
           {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
         </p>

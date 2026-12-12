@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FOOTER_NAV, SITE } from "@/content/site";
+import { CurrentYear } from "./CurrentYear";
 import { Logo } from "./Logo";
 
 export function Footer() {
@@ -70,7 +71,7 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-site flex flex-col gap-2 py-6 text-sm text-navy-300 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 HR Pivot Works. All rights reserved.</p>
+          <p>© <CurrentYear /> HR Pivot Works. All rights reserved.</p>
           <p>{SITE.legalName}</p>
         </div>
       </div>
