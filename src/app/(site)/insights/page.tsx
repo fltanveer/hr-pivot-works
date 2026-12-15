@@ -7,7 +7,7 @@ import { SITE } from "@/content/site";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "From the Field: Leadership & People Insight",
+  title: "Leadership & People Insight – From the Field",
   description:
     "Real experiences, practical insights and fresh perspectives on leadership, people and AI at work, from Prue Sinclair of HR Pivot Works.",
   path: "/insights",
@@ -18,7 +18,7 @@ export default function InsightsPage() {
   const blogLd = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: "From the Field: Leadership & People Insight",
+    name: "Leadership & People Insight – From the Field",
     url: `${SITE.url}/insights`,
     blogPost: POSTS.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${SITE.url}/insights/${p.slug}`, datePublished: p.published })),
   };
@@ -55,8 +55,9 @@ export default function InsightsPage() {
         <div className="container-site">
           <div className="on-dark grid gap-10 rounded-2xl bg-navy-900 p-8 text-white md:p-12 lg:grid-cols-2" data-reveal>
             <div>
-              <h2 id="news-title" className="display text-3xl text-white md:text-4xl">
-                Leadership & People Insight, in your inbox.
+              <p className="eyebrow">Leadership & People Insight</p>
+              <h2 id="news-title" className="display mt-3 text-3xl text-white md:text-4xl">
+                <em>From the Field,</em> in your inbox.
               </h2>
               <p className="mt-4 max-w-[44ch] text-navy-100">
                 Grounded observations on leadership, people and AI at work, written by Prue from inside real businesses.

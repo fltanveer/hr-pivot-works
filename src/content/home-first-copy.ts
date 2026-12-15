@@ -9,11 +9,11 @@ export const HERO = {
   h1: ["AI won’t transform your business.", "Your people will."],
   standfirst: "Listen first. Redesign the work. Lead your people through change.",
   body: "Most CEOs I talk to know AI will change their workforce. What they don’t know is where to start, or how to talk about it so their people don’t panic. That’s where I come in.",
-  proof: "25+ years beside founders, CEOs and boards",
+  proof: "25+ years working with founders, CEOs and boards",
 } as const;
 
 export const NUMBERS = [
-  { value: "25+", unit: "years", label: "beside founders, CEOs and boards" },
+  { value: "25+", unit: "years", label: "working with founders, CEOs and boards" },
   { value: "6", unit: "steps", label: "from Listen to Sustain, used as needed" },
   { value: "5–200", unit: "employees", label: "small and growing businesses" },
   { value: "30", unit: "minutes", label: "complimentary first conversation" },

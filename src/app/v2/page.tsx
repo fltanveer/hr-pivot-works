@@ -161,7 +161,7 @@ export default function V2Home() {
             <Frame image={IMG.pivot} className="aspect-[2/3] max-w-[320px] rounded-[4px]" sizes="320px" />
           </div>
           <div className="flex flex-col justify-between gap-12 md:col-span-7 md:col-start-6">
-            <Lines className="d d-l" lines={["Twenty-five years", "beside the people", <span key="h" className="hl">who decide.</span>]} />
+            <Lines className="d d-l" lines={["Twenty-five years", "working with the people", <span key="h" className="hl">who decide.</span>]} />
             <ul className="grid gap-4 sm:grid-cols-2">
               {CREDENTIALS.map((c) => (
                 <li key={c} className="flex gap-3 border-t border-[var(--line-night)] pt-4 text-[var(--on-night-2)]" data-rise="">

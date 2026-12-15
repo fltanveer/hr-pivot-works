@@ -85,10 +85,11 @@ export const HERO = {
 } as const;
 
 /** The figures the site itself states. Nothing here is estimated. */
-export const NUMBERS: { prefix?: string; value: string; unit: string; label: string }[] = [
-  { value: "25+", unit: "years", label: "beside founders, CEOs and boards" },
+export const NUMBERS: { value: string; unit: string; label: string }[] = [
+  { value: "25+", unit: "years", label: "working with founders, CEOs and boards" },
   { value: "6", unit: "steps", label: "from Listen to Sustain, used as needed" },
-  { prefix: "Up to", value: "100", unit: "employees", label: "$1M–$50M revenue" },
+  // "Up to 200": the cap is carried by the label, so every figure leads with its number.
+  { value: "200", unit: "employees", label: "or fewer, with $1M\u2060–\u2060$50M revenue" },
   { value: "30", unit: "minutes", label: "complimentary first conversation" },
 ];
 
@@ -179,7 +180,7 @@ export const WHY = {
   ],
 } as const;
 
-export const WHO = "Founders, owners and CEOs of businesses with up to 100 employees and $1M to $50M in annual revenue, usually without an in-house HR team or with a small one, who know AI matters and want to get it right the first time.";
+export const WHO = "Founders, owners and CEOs of businesses with up to 200 employees and $1M to $50M in annual revenue, usually without an in-house HR team or with a small one, who know AI matters and want to get it right the first time.";
 
 export const CHALLENGES = [
   { q: "I don’t know where to start.", a: "Get a practical AI roadmap designed around your business, not someone else’s." },

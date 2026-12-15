@@ -37,7 +37,7 @@ export default function V5Home() {
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="aspect-[4/3.4]"
               pins={[
-                { label: "25+ years beside CEOs", mark: "25", color: "#aaebed", style: { top: "8%", left: "-4%" } },
+                { label: "25+ years working with CEOs", mark: "25", color: "#aaebed", style: { top: "8%", left: "-4%" } },
                 { label: "Teams of 5 to 200", mark: "5", color: "#c7daf0", style: { top: "46%", right: "-3%" } },
                 { label: "30-minute first call", mark: "30", color: "#e3d6f5", style: { bottom: "8%", left: "6%" } },
               ]}

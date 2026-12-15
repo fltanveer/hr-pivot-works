@@ -25,7 +25,7 @@ async function deliver(kind: string, data: Record<string, string>): Promise<Stat
     });
     return res.ok ? "sent" : "error";
   }
-  const subject = kind === "newsletter" ? "Subscribe me to Leadership & People Insight" : `Website enquiry from ${data.name}`;
+  const subject = kind === "newsletter" ? "Subscribe me to Leadership & People Insight – From the Field" : `Website enquiry from ${data.name}`;
   const body = Object.entries(data)
     .filter(([, v]) => v)
     .map(([k, v]) => `${k[0].toUpperCase()}${k.slice(1)}: ${v}`)
@@ -151,7 +151,7 @@ export function NewsletterForm() {
       </div>
       <Field label="Email address" name="email" type="email" autoComplete="email" error={errors.email} dark />
       <button type="submit" className="btn btn-light w-full sm:w-auto" disabled={status === "sending"}>
-        {status === "sending" ? "Joining…" : "Join the newsletter"}
+        {status === "sending" ? "Joining…" : "Subscribe to From the Field"}
         <Arrow />
       </button>
       <StatusLine status={status} dark />

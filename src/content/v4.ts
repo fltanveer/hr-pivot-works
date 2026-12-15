@@ -54,8 +54,8 @@ export const STEP_IMG = [IMG.cups, IMG.notebook, IMG.thread, IMG.door, IMG.hands
 
 /** From the classic About page. */
 export const ABOUT_INTRO = [
-  "I grew up in New Zealand, and my career has taken me to Boston, New York, London, Europe, Hong Kong, China and Canada. For more than 25 years I’ve worked inside founder-led, family-owned and investor-backed companies, often at the moments that mattered most.",
-  "I’ve sat beside founders, CEOs, business owners and boards through their hardest people decisions: rapid growth, mergers, restructuring, leadership conflict and turnarounds. Now I’m helping them through the biggest one yet: responsible AI workforce transformation.",
+  "I grew up in New Zealand and have built a global career working with companies in Boston, New York, London, Europe, Hong Kong, China, Australia and Canada. For more than 25 years, I’ve partnered with founder-led, family-owned and investor-backed companies at the moments that matter most.",
+  "I’ve guided founders, CEOs, business owners and boards through their toughest people decisions: rapid growth, mergers, restructuring, leadership conflict and turnarounds. Today, I lead them through the biggest shift yet: responsible AI workforce transformation.",
 ];
 
 export const ABOUT_STORY = [

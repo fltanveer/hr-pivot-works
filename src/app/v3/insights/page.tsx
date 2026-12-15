@@ -4,7 +4,7 @@ import { POSTS } from "@/content/posts";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "From the Field: Leadership & People Insight",
+  title: "Leadership & People Insight – From the Field",
   description:
     "Real experiences, practical insights and fresh perspectives on leadership, people and AI at work, from Prue Sinclair of HR Pivot Works.",
   path: "/insights",

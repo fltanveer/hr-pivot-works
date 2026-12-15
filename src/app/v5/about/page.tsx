@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "About Prue Sinclair",
-  description: "Meet Prue Sinclair, founder of HR Pivot Works. 25+ years beside founders, CEOs and boards on people, leadership and business change.",
+  description: "Meet Prue Sinclair, founder of HR Pivot Works. 25+ years working with founders, CEOs and boards on people, leadership and business change.",
   path: "/about",
 });
 
@@ -18,7 +18,7 @@ export default function V5About() {
         <div className="wrap grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Chip>About Prue Sinclair</Chip>
-            <ProofHead as="h1" id="about-title" claim="Experienced judgment." proof="25+ years beside CEOs." className="d-xl mt-6" />
+            <ProofHead as="h1" id="about-title" claim="Experienced judgment." proof="25+ years working with CEOs." className="d-xl mt-6" />
             <p className="body-l muted mt-8" data-rise="">
               I’m Prue Sinclair, founder of HR Pivot Works.
             </p>

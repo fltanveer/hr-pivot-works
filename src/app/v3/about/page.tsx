@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "About Prue Sinclair",
-  description: "Meet Prue Sinclair, founder of HR Pivot Works. 25+ years beside founders, CEOs and boards on people, leadership and business change.",
+  description: "Meet Prue Sinclair, founder of HR Pivot Works. 25+ years working with founders, CEOs and boards on people, leadership and business change.",
   path: "/about",
 });
 

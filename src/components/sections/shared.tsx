@@ -144,7 +144,7 @@ export function TestimonialsSection() {
           id="proof-title"
           title={
             <>
-              From leaders who have <em>worked beside her.</em>
+              From leaders who have <em>worked with her.</em>
             </>
           }
           aside={<ArrowLink href="/testimonials">Read every testimonial</ArrowLink>}

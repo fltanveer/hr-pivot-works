@@ -11,7 +11,7 @@ import { ArrowRight, Bloom, BookBtn, Eyebrow, Pic, Tonal } from "./ui";
 export function TrustStrip() {
   return (
     <div className="wrap relative mt-20 flex flex-col items-center gap-5 text-center" data-up="">
-      <Eyebrow>Beside founders, CEOs and boards for 25+ years</Eyebrow>
+      <Eyebrow>Working with founders, CEOs and boards for 25+ years</Eyebrow>
       <div className="flex flex-wrap justify-center gap-2.5">
         {CREDENTIALS.map((c) => (
           <span key={c} className="cert">
