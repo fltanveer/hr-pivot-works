@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { NewsletterForm } from "@/components/sections/Forms";
+import { NumbersStrip } from "@/components/sections/Numbers";
 import { HeroVisual } from "@/components/sections/HeroVisual";
 import { HeroWave } from "@/components/sections/HeroWave";
 import {
@@ -20,7 +21,7 @@ import { faqLd, personLd } from "@/lib/seo";
 import type { Metadata } from "next";
 
 const HOME_DESCRIPTION =
-  "Independent AI strategy and people advisory for founders and CEOs of businesses with up to 100 employees. Find where AI pays off and protect your team, data and margins.";
+  "Independent AI strategy and people advisory for founders and CEOs of businesses with up to 200 employees. Find where AI pays off and protect your team, data and margins.";
 
 export const metadata = {
   title: { absolute: "AI Strategy & People Advisory for Founder-Led Businesses | HR Pivot Works" },
@@ -81,21 +82,7 @@ export default function HomePage() {
             <div aria-hidden className="numbers-glow">
               <span />
             </div>
-          <dl className="relative grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-white shadow-(--shadow-float) lg:grid-cols-4">
-            {NUMBERS.map((n, i) => (
-              <div
-                key={n.unit}
-                className={`flex flex-col-reverse justify-end px-5 py-5 md:px-7 md:py-6 ${i % 2 === 1 ? "border-l border-line" : ""} ${i >= 2 ? "border-t border-line lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
-              >
-                <dd className="mt-1.5 text-sm text-navy-700 md:text-[15px]">{n.label}</dd>
-                <dt className="flex flex-wrap items-baseline gap-x-2">
-                  {n.prefix && <span className="text-sm font-semibold text-teal-700 md:text-base">{n.prefix}</span>}
-                  <span className="display whitespace-nowrap text-4xl tabular-nums text-navy-900 md:text-5xl">{n.value}</span>
-                  <span className="text-sm font-semibold text-teal-700 md:text-base">{n.unit}</span>
-                </dt>
-              </div>
-            ))}
-          </dl>
+          <NumbersStrip figures={NUMBERS} />
           </div>
         </div>
       </section>
@@ -313,7 +300,10 @@ export default function HomePage() {
 
           <div id="newsletter" className="on-dark mt-12 grid scroll-mt-28 gap-10 rounded-2xl bg-navy-900 p-8 text-white md:p-12 lg:grid-cols-2" data-reveal>
             <div>
-              <h3 className="display text-3xl text-white md:text-4xl">Leadership & People Insight, in your inbox.</h3>
+              <p className="eyebrow">Leadership & People Insight</p>
+              <h3 className="display mt-3 text-3xl text-white md:text-4xl">
+                <em>From the Field,</em> in your inbox.
+              </h3>
               <p className="mt-4 max-w-[44ch] text-navy-100">
                 Grounded observations on leadership, people and AI at work, written by Prue from inside real businesses.
               </p>

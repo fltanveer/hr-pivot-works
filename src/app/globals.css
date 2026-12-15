@@ -510,6 +510,33 @@ li {
 
 }
 
+/* ---------- Numbers strip ---------- */
+.stat-value {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-count {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-counting="ready"] .stat-suffix {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.25em) scale(0.6);
+    transition:
+      opacity 300ms var(--ease-out),
+      transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  [data-counting="ready"] [data-done] .stat-suffix {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* ---------- Motion ----------
    Hidden states apply only when JS is running and the visitor has not
    asked for reduced motion. Without either, content is simply visible. */
