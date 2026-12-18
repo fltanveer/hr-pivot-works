@@ -17,14 +17,14 @@ import {
 import { ArrowLink, BookButton, Check, JsonLd } from "@/components/site/ui";
 import { fetchPosts } from "@/lib/articles";
 import { CHALLENGES, COST_OF_WAITING, DATA_PROTECTION, HERO, NUMBERS, PATHS, SITE, WHO, WHY } from "@/content/site";
-import { faqLd, personLd } from "@/lib/seo";
+import { DEFAULT_SHARE_IMAGE, faqLd, personLd } from "@/lib/seo";
 import type { Metadata } from "next";
 
 const HOME_DESCRIPTION =
-  "Independent AI strategy and people advisory for founders and CEOs of businesses with up to 200 employees. Find where AI pays off and protect your team, data and margins.";
+  "Independent AI strategy and people advisory for founder-led businesses with up to 200 employees. Find where AI pays off and protect your team and margins.";
 
 export const metadata = {
-  title: { absolute: "AI Strategy & People Advisory for Founder-Led Businesses | HR Pivot Works" },
+  title: { absolute: "AI Strategy & People Advisory for Founders | HR Pivot Works" },
   description: HOME_DESCRIPTION,
   openGraph: {
     type: "website",
@@ -33,6 +33,7 @@ export const metadata = {
     url: "/",
     title: "Doing nothing about AI is now the riskier choice.",
     description: HOME_DESCRIPTION,
+    images: [{ ...DEFAULT_SHARE_IMAGE, width: 1200, height: 630 }],
   },
 } satisfies Metadata;
 

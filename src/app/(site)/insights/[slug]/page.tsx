@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/insights/[slug]">
   const { slug } = await params;
   const p = await fetchPost(slug);
   if (!p) return {};
-  return pageMeta({ title: p.title, description: p.description, path: `/insights/${p.slug}`, type: "article", publishedTime: p.published });
+  return pageMeta({ title: p.title, description: p.description, path: `/insights/${p.slug}`, type: "article", publishedTime: p.published, image: p.shareImage ? { url: p.shareImage, alt: p.coverAlt || p.title } : undefined });
 }
 
 /** Consecutive list items become one list. */

@@ -6,7 +6,7 @@ import { AUDIENCES } from "@/content/site";
 import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Who I Work With: Founders, Business Owners, CEOs & Boards",
+  title: "Who I Work With: Founders, CEOs & Boards",
   description:
     "Experienced advice for founders, business owners, CEOs, family enterprises, investors and executive teams facing difficult business and people decisions.",
   path: "/who-i-work-with",

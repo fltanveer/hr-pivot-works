@@ -1,6 +1,15 @@
 import type { Metadata } from "next";
 import { SITE, FAQ } from "@/content/site";
 
+/**
+ * Site-wide link-preview image (src/app/opengraph-image.png). A page that sets its own openGraph
+ * replaces the parent's, so every page lists the image explicitly or LinkedIn shows none.
+ */
+export const DEFAULT_SHARE_IMAGE = {
+  url: "/opengraph-image.png",
+  alt: "HR Pivot Works. Doing nothing about AI is now the riskier choice.",
+};
+
 /** Per-page metadata with canonical URL and social cards. */
 export function pageMeta({
   title,
@@ -8,13 +17,17 @@ export function pageMeta({
   path,
   type = "website",
   publishedTime,
+  image,
 }: {
   title: string;
   description: string;
   path: string;
   type?: "website" | "article";
   publishedTime?: string;
+  /** Link-preview image. Defaults to the site image. */
+  image?: { url: string; alt?: string };
 }): Metadata {
+  const shareImage = image ?? DEFAULT_SHARE_IMAGE;
   return {
     title,
     description,
@@ -26,9 +39,10 @@ export function pageMeta({
       siteName: SITE.name,
       locale: "en_US",
       type,
+      images: [{ url: shareImage.url, width: 1200, height: 630, alt: shareImage.alt ?? title }],
       ...(publishedTime ? { publishedTime, authors: [SITE.founderShort] } : {}),
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images: [shareImage.url] },
   };
 }
 

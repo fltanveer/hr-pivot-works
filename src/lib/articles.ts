@@ -79,6 +79,7 @@ function toPost(r: Raw): Post {
     body,
     cover: r.coverImage?.asset ? urlFor(r.coverImage).width(1600).fit("max").auto("format").url() : FALLBACK_COVER,
     coverAlt: r.coverImage?.alt ?? "",
+    shareImage: r.coverImage?.asset ? urlFor(r.coverImage).width(1200).height(630).fit("crop").format("jpg").url() : undefined,
   };
 }
 

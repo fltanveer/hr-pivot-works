@@ -39,6 +39,7 @@ export const metadata: Metadata = {
     url: "/",
     title: "HR Pivot Works | Leadership, People & AI Workforce Advisory",
     description: SITE.description,
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "HR Pivot Works. Doing nothing about AI is now the riskier choice." }],
   },
   twitter: { card: "summary_large_image", creator: "@SinclairPr64047" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },

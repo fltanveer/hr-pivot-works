@@ -18,6 +18,8 @@ export interface Post {
   /** Cover photograph URL. Articles written in the Studio carry their own; older ones use coverFor(slug). */
   cover?: string;
   coverAlt?: string;
+  /** 1200x630 JPEG for link previews (LinkedIn, Facebook). Falls back to the site image. */
+  shareImage?: string;
 }
 
 /**
