@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
-import { POSTS } from "@/content/posts";
+import { fetchPosts } from "@/lib/articles";
 import { SERVICES } from "@/content/services";
 import { SITE } from "@/content/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await fetchPosts();
   const url = (path: string) => `${SITE.url}${path}`;
   const pages: [string, number, MetadataRoute.Sitemap[number]["changeFrequency"]][] = [
     ["", 1, "monthly"],
@@ -23,6 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...pages.map(([path, priority, changeFrequency]) => ({ url: url(path), priority, changeFrequency })),
     ...SERVICES.map((s) => ({ url: url(`/services/${s.slug}`), priority: 0.8, changeFrequency: "monthly" as const })),
-    ...POSTS.map((p) => ({ url: url(`/insights/${p.slug}`), lastModified: p.published, priority: 0.6, changeFrequency: "yearly" as const })),
+    ...posts.map((p) => ({ url: url(`/insights/${p.slug}`), lastModified: p.published, priority: 0.6, changeFrequency: "yearly" as const })),
   ];
 }

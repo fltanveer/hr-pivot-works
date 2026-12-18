@@ -5,16 +5,19 @@ import { Late } from "@/components/site/Late";
 import { HeroWave } from "@/components/sections/HeroWave";
 import { ClosingCta, PostCard, PostCover, SectionHead } from "@/components/sections/shared";
 import { ArrowLink, Breadcrumbs, JsonLd, Rich } from "@/components/site/ui";
-import { POSTS, formatDate, getPost, type PostBlock } from "@/content/posts";
+import { formatDate, type PostBlock } from "@/content/posts";
+import { fetchPost, fetchPosts } from "@/lib/articles";
 import { articleLd, breadcrumbLd, pageMeta } from "@/lib/seo";
 
-export function generateStaticParams() {
-  return POSTS.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  const posts = await fetchPosts();
+  // At least one path is needed to prerender the page shell; an unknown slug renders the 404.
+  return posts.length ? posts.map((p) => ({ slug: p.slug })) : [{ slug: "none" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/insights/[slug]">) {
   const { slug } = await params;
-  const p = getPost(slug);
+  const p = await fetchPost(slug);
   if (!p) return {};
   return pageMeta({ title: p.title, description: p.description, path: `/insights/${p.slug}`, type: "article", publishedTime: p.published });
 }
@@ -45,9 +48,10 @@ export default function PostPage(props: PageProps<"/insights/[slug]">) {
 
 async function Content({ params }: { params: PageProps<"/insights/[slug]">["params"] }) {
   const { slug } = await params;
-  const post = getPost(slug);
+  const posts = await fetchPosts();
+  const post = posts.find((p) => p.slug === slug);
   if (!post) notFound();
-  const more = POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const more = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
     <>
@@ -85,7 +89,7 @@ async function Content({ params }: { params: PageProps<"/insights/[slug]">["para
         </header>
 
         <div className="container-site max-w-[980px] pt-10">
-          <PostCover slug={post.slug} priority className="aspect-[21/9] rounded-2xl" />
+          <PostCover post={post} alt={post.coverAlt} priority className="aspect-[21/9] rounded-2xl" />
         </div>
 
         <div className="container-site prose-site max-w-[760px] py-12 lg:py-16">

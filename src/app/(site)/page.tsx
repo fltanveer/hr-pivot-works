@@ -15,7 +15,7 @@ import {
   Statement,
 } from "@/components/sections/shared";
 import { ArrowLink, BookButton, Check, JsonLd } from "@/components/site/ui";
-import { POSTS } from "@/content/posts";
+import { fetchPosts } from "@/lib/articles";
 import { CHALLENGES, COST_OF_WAITING, DATA_PROTECTION, HERO, NUMBERS, PATHS, SITE, WHO, WHY } from "@/content/site";
 import { faqLd, personLd } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -293,9 +293,7 @@ export default function HomePage() {
             aside={<ArrowLink href="/insights">All articles</ArrowLink>}
           />
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {POSTS.slice(0, 3).map((p) => (
-              <PostCard key={p.slug} post={p} />
-            ))}
+            <LatestPosts />
           </div>
 
           <div id="newsletter" className="on-dark mt-12 grid scroll-mt-28 gap-10 rounded-2xl bg-navy-900 p-8 text-white md:p-12 lg:grid-cols-2" data-reveal>
@@ -334,4 +332,10 @@ export default function HomePage() {
       <ClosingCta />
     </>
   );
+}
+
+/** The three newest From the Field articles. */
+async function LatestPosts() {
+  const posts = await fetchPosts();
+  return posts.slice(0, 3).map((p) => <PostCard key={p.slug} post={p} />);
 }

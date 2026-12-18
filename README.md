@@ -89,3 +89,25 @@ These are derived from the supplied PNG, as the logo guide notes. Replace with v
 - **Service pages**: five of the seven services had one paragraph on the old site. Their pages are
   built from that copy and would benefit from more detail from Prue.
 - **Analytics and cookie consent** are not installed.
+
+## Articles: the editor at `/studio`
+
+From the Field articles are written in Sanity Studio, built into the site at `/studio`
+(`sanity.config.ts`, schema in `src/sanity/schemaTypes`). The site reads them through
+`src/lib/articles.ts`. Until a Sanity project is connected, it shows the articles bundled in
+`src/content/posts.json` (the v2–v5 designs always read those).
+
+Setup, once:
+
+1. Create a project at sanity.io/manage (ideally owned by Prue, with Cognixlab as admin). Dataset: `production`, public.
+2. Copy `.env.example` to `.env.local` and fill in the project ID.
+3. In the project's API settings, add CORS origins `http://localhost:3210` and the live domain, both with credentials allowed.
+4. Create two tokens: Viewer (`SANITY_API_READ_TOKEN`, for previews) and Editor (`SANITY_API_WRITE_TOKEN`, for the import only).
+5. Import the existing articles and covers: `node --env-file=.env.local scripts/import-posts.mjs`. Then delete the Editor token.
+6. On the live site, set the same variables in the hosting settings, and add a webhook in Sanity:
+   URL `https://hrpivotworks.com/api/revalidate`, POST, filter `_type == "post"`, secret = `SANITY_REVALIDATE_SECRET`.
+   Without the webhook, changes still appear within the hour.
+7. Invite Prue from the project's Members page.
+
+Scheduling: an article with a future publish date appears automatically within the hour after that time.
+Preview: the Studio's Preview tab shows drafts on the real pages, with a "Leave preview" bar.

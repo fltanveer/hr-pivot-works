@@ -2,7 +2,7 @@ import { HeroScene } from "@/components/iso/scenes";
 import { NewsletterForm } from "@/components/sections/Forms";
 import { ClosingCta, PostCard } from "@/components/sections/shared";
 import { JsonLd, PageHero } from "@/components/site/ui";
-import { POSTS } from "@/content/posts";
+import { fetchPosts } from "@/lib/articles";
 import { SITE } from "@/content/site";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
@@ -13,14 +13,15 @@ export const metadata = pageMeta({
   path: "/insights",
 });
 
-export default function InsightsPage() {
-  const [lead, ...rest] = POSTS;
+export default async function InsightsPage() {
+  const posts = await fetchPosts();
+  const [lead, ...rest] = posts;
   const blogLd = {
     "@context": "https://schema.org",
     "@type": "Blog",
     name: "Leadership & People Insight – From the Field",
     url: `${SITE.url}/insights`,
-    blogPost: POSTS.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${SITE.url}/insights/${p.slug}`, datePublished: p.published })),
+    blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${SITE.url}/insights/${p.slug}`, datePublished: p.published })),
   };
   return (
     <>
@@ -42,7 +43,7 @@ export default function InsightsPage() {
           <h2 id="articles-title" className="sr-only">
             Articles
           </h2>
-          <PostCard post={lead} large />
+          {lead && <PostCard post={lead} large />}
           <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {rest.map((p) => (
               <PostCard key={p.slug} post={p} />

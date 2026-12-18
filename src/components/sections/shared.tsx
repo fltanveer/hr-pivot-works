@@ -256,10 +256,10 @@ export function CardWave() {
 }
 
 /** Article cover photograph. Decorative: the title beside it carries the meaning. */
-export function PostCover({ slug, className = "", priority }: { slug: string; className?: string; priority?: boolean }) {
+export function PostCover({ post, alt = "", className = "", priority }: { post: Post; alt?: string; className?: string; priority?: boolean }) {
   return (
     <div className={`relative overflow-hidden bg-mist ${className}`}>
-      <Image src={coverFor(slug)} alt="" fill loading={priority ? "eager" : undefined} sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" />
+      <Image src={post.cover ?? coverFor(post.slug)} alt={alt} fill loading={priority ? "eager" : undefined} sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" />
     </div>
   );
 }
@@ -269,7 +269,7 @@ export function PostCard({ post, large }: { post: Post; large?: boolean }) {
     <article className="h-full" data-reveal>
       <Link href={`/insights/${post.slug}`} className={`card card-link focus-card group relative isolate flex h-full flex-col overflow-hidden ${large ? "lg:flex-row" : ""}`}>
         <CardWave />
-        <PostCover slug={post.slug} className={large ? "aspect-[16/10] lg:aspect-auto lg:w-1/2" : "aspect-[16/10]"} />
+        <PostCover post={post} className={large ? "aspect-[16/10] lg:aspect-auto lg:w-1/2" : "aspect-[16/10]"} />
         <div className={`flex flex-1 flex-col p-6 ${large ? "lg:w-1/2 lg:p-10" : ""}`}>
           <p className="text-sm text-navy-600">
             <span className="font-semibold text-teal-700">{post.category}</span>

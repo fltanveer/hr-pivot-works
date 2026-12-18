@@ -33,7 +33,7 @@ const MOVED: Record<string, string> = {
 const nextConfig: NextConfig = {
   // 85 is used for above-the-fold hero photos: sharper at large sizes, and never the same URL as a
   // lazy copy of that photo lower on the page (which would confuse the dev LCP check).
-  images: { qualities: [75, 85] },
+  images: { qualities: [75, 85], remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }] },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

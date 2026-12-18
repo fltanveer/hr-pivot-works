@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { BackToTop } from "@/components/site/BackToTop";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
+import { PreviewBar } from "@/components/site/PreviewBar";
 import { ScrollMotion } from "@/components/site/ScrollMotion";
 
 /** Chrome for the original (classic) design. The v2 design under /v2 has its own layout. */
@@ -24,6 +25,9 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <BackToTop />
       <Suspense>
         <ScrollMotion />
+      </Suspense>
+      <Suspense>
+        <PreviewBar />
       </Suspense>
     </div>
   );

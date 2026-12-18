@@ -15,8 +15,16 @@ export interface Post {
   published: string;
   minutes: number;
   body: PostBlock[];
+  /** Cover photograph URL. Articles written in the Studio carry their own; older ones use coverFor(slug). */
+  cover?: string;
+  coverAlt?: string;
 }
 
+/**
+ * The articles bundled with the site, copied from the old WordPress blog. The classic design reads
+ * articles from Sanity (src/lib/articles.ts) and uses these only until a Sanity project is set up.
+ * The v2–v5 designs read these directly.
+ */
 export const POSTS = raw as Post[];
 
 export function getPost(slug: string) {
