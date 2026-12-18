@@ -48,6 +48,13 @@ const nextConfig: NextConfig = {
     return [
       ...Object.entries(MOVED).map(([source, destination]) => ({ source, destination, permanent: true })),
       ...POSTS.map((slug) => ({ source: `/${slug}`, destination: `/insights/${slug}`, permanent: true })),
+      // The v2–v5 design explorations stay in the code but are not reachable on the live site.
+      ...(process.env.VERCEL_ENV === "production"
+        ? ["v2", "v3", "v4", "v5"].flatMap((v) => [
+            { source: `/${v}`, destination: "/", permanent: false },
+            { source: `/${v}/:path*`, destination: "/", permanent: false },
+          ])
+        : []),
     ];
   },
 };
