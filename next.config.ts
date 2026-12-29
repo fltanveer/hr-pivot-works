@@ -28,6 +28,12 @@ const MOVED: Record<string, string> = {
   "/what-happens-when-judgment-leaves-the-room": "/insights/leadership-judgment-people-risk-2",
   "/leadership-people-insight": "/insights",
   "/is-ai-making-people-decisions-in-your-organization-without-hr-in-the-room": "/insights/leadership-people-insight-may-2026-hr-pivot-works",
+  // Old article "Why Cutting Leadership Development Costs More Than You Think"; same text as this post.
+  "/leadership-development-during-uncertainty": "/insights/the-quiet-cost-of-cutting-your-people-first",
+  "/get-to-know-us": "/about",
+  "/what-we-provide": "/services",
+  "/connect-with-us": "/contact",
+  "/join-our-team": "/contact",
 };
 
 const nextConfig: NextConfig = {
